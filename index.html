@@ -1,197 +1,227 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="monetag" content="352ed2dcb36c8677e585efaccbc23ff3">
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/png" href="logo.png">
-    <title>DTech Rewards Portal - Login</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #3b82f6;
-            --primary-light: #60a5fa;
-            --accent: #d4af37;
-            --bg: #020617;
-            --surface: #0f172a;
-            --text-main: #f8fafc;
-            --text-light: #94a3b8;
-            --danger: #ef4444;
-            --success: #10b981;
-            --radius: 12px;
-            --border: #1e293b;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background: var(--bg);
-            color: var(--text-main);
-            margin: 0;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .auth-container {
-            background: var(--surface);
-            padding: 40px;
-            border-radius: var(--radius);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-            width: 100%;
-            max-width: 400px;
-            text-align: center;
-            border: 1px solid var(--border);
-        }
-
-        h1 {
-            color: var(--accent);
-            margin-bottom: 5px;
-        }
-
-        p {
-            color: var(--text-light);
-            font-size: 0.9rem;
-            margin-bottom: 30px;
-        }
-
-        input {
-            width: 100%;
-            padding: 12px;
-            margin-bottom: 15px;
-            background: #1e293b;
-            border: 1px solid #334155;
-            color: white;
-            border-radius: var(--radius);
-            box-sizing: border-box;
-            font-size: 1rem;
-        }
-
-        input:focus {
-            outline: none;
-            border-color: var(--primary);
-        }
-
-        button {
-            width: 100%;
-            padding: 12px;
-            background: var(--primary);
-            color: white;
-            border: none;
-            border-radius: var(--radius);
-            font-weight: 600;
-            font-size: 1rem;
-            cursor: pointer;
-            margin-bottom: 10px;
-            transition: background 0.2s;
-        }
-
-        button:hover {
-            background: var(--primary-light);
-        }
-
-        .secondary-btn {
-            background: transparent;
-            border: 1px solid var(--border);
-            color: var(--text-light);
-        }
-
-        .secondary-btn:hover {
-            border-color: var(--primary);
-            color: white;
-            background: rgba(59, 130, 246, 0.1);
-        }
-
-        #message {
-            margin-top: 15px;
-            padding: 10px;
-            border-radius: var(--radius);
-            font-size: 0.9rem;
-            display: none;
-        }
-        .error { background: rgba(239, 68, 68, 0.1); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.2); }
-        .success { background: rgba(16, 185, 129, 0.1); color: var(--success); border: 1px solid rgba(16, 185, 129, 0.2); }
-    </style>
-<meta name="monetag" content="352ed2dcb36c8677e585efaccbc23ff3">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="monetag" content="352ed2dcb36c8677e585efaccbc23ff3" />
+  <meta name="theme-color" content="#070b14" />
+  <meta name="description" content="D-TECH Rewards — earn points from ads and redeem them for airtime, vouchers and cash transfers." />
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+  <title>D-TECH Rewards — Sign in</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/app.css" />
 </head>
 <body>
 
-    <div class="auth-container">
-        <h1>D-TECH</h1>
-        <p>Access Portal</p>
+  <div class="auth-page">
+    <aside class="auth-aside">
+      <a class="brand" href="index.html" aria-label="D-TECH Rewards">
+        <img class="brand__logo" src="assets/img/logo.svg" alt="" width="46" height="46" />
+        <div class="brand__text"><span class="brand__name">D-TECH</span><span class="brand__sub">Rewards</span></div>
+      </a>
 
-        <input type="text" id="username" placeholder="Username" />
-        <input type="password" id="password" placeholder="Password" />
+      <div class="auth-pitch">
+        <h1>Watch. Earn. <span>Cash out.</span></h1>
+        <p>The rewards platform that turns your everyday ad views into real value — airtime, vouchers and direct cash transfers.</p>
+        <div class="auth-benefits">
+          <div class="auth-benefit"><span data-icon="zap"></span><span>Earn points every time you watch an ad in the app</span></div>
+          <div class="auth-benefit"><span data-icon="trend-up"></span><span>100 points = R1. Track your balance in real time</span></div>
+          <div class="auth-benefit"><span data-icon="shield"></span><span>Secure account, protected withdrawals</span></div>
+          <div class="auth-benefit"><span data-icon="smartphone"></span><span>Built for mobile, works in the D-TECH app</span></div>
+        </div>
+      </div>
 
-        <button onclick="login()">Login</button>
-        <button class="secondary-btn" onclick="register()">Create Account</button>
+      <div class="auth-foot">
+        By continuing you agree to our <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>. Need help? <a href="help.html">Visit the help centre</a>.
+      </div>
+    </aside>
 
-        <div id="message"></div>
-    </div>
+    <main class="auth-main">
+      <div class="auth-card">
+        <div class="auth-mobile-brand">
+          <a class="brand" href="index.html" aria-label="D-TECH Rewards">
+            <img class="brand__logo" src="assets/img/logo.svg" alt="" width="44" height="44" />
+            <div class="brand__text"><span class="brand__name">D-TECH</span><span class="brand__sub">Rewards</span></div>
+          </a>
+        </div>
 
-    <script>
-        const API_URL = "https://crimson-art-f482.lefa4082.workers.dev"; // Updated
+        <div class="auth-card__head">
+          <h2 id="auth-title">Welcome back</h2>
+          <p id="auth-subtitle">Sign in to continue to your rewards dashboard.</p>
+        </div>
 
-        function showMessage(msg, type) {
-            const el = document.getElementById('message');
-            el.textContent = msg;
-            el.className = type;
-            el.style.display = 'block';
-            if(type === 'success') setTimeout(() => el.style.display = 'none', 3000);
+        <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+          <button class="auth-tab is-active" type="button" role="tab" aria-selected="true" data-mode="login">Sign in</button>
+          <button class="auth-tab" type="button" role="tab" aria-selected="false" data-mode="register">Create account</button>
+        </div>
+
+        <form class="auth-form" id="auth-form" novalidate>
+          <div class="field">
+            <label class="label" for="username">Username</label>
+            <input class="input" id="username" name="username" type="text" placeholder="Your username" autocomplete="username" spellcheck="false" required />
+            <span class="error-text"></span>
+          </div>
+
+          <div class="field">
+            <label class="label" for="password">Password <span class="label__hint" id="pw-hint">At least 6 characters</span></label>
+            <div class="input-wrap">
+              <input class="input" id="password" name="password" type="password" placeholder="Your password" autocomplete="current-password" required />
+              <button class="input-action" type="button" id="pw-toggle" aria-label="Show password"><span data-icon="eye"></span></button>
+            </div>
+            <span class="error-text"></span>
+          </div>
+
+          <div class="field" id="email-field" hidden>
+            <label class="label" for="email">Email <span class="label__hint">Optional</span></label>
+            <input class="input" id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" />
+            <span class="error-text"></span>
+          </div>
+
+          <div class="field" id="whatsapp-field" hidden>
+            <label class="label" for="whatsapp">WhatsApp number <span class="label__hint">Optional</span></label>
+            <input class="input" id="whatsapp" name="whatsapp" type="tel" placeholder="082 123 4567" autocomplete="tel" />
+            <span class="error-text"></span>
+          </div>
+
+          <div class="form-alert form-alert--error" id="form-alert" role="alert">
+            <span data-icon="alert-triangle"></span><span id="form-alert-text"></span>
+          </div>
+
+          <button class="btn btn--primary btn--lg btn--block" type="submit" id="auth-submit">Sign in</button>
+        </form>
+
+        <div class="auth-divider">D-TECH Rewards</div>
+        <div class="auth-note"><span data-icon="info"></span><span>Points are credited from the D-TECH Android app. Use the app to watch ads and sync your rewards.</span></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/core.js"></script>
+  <script>
+    (function () {
+      var mode = 'login';
+
+      function paintIcons() {
+        document.querySelectorAll('[data-icon]').forEach(function (el) {
+          el.innerHTML = DT.icon(el.getAttribute('data-icon'), 'icon');
+        });
+      }
+
+      function setMode(next) {
+        mode = next;
+        var registering = mode === 'register';
+        document.querySelectorAll('.auth-tab').forEach(function (tab) {
+          var active = tab.getAttribute('data-mode') === mode;
+          tab.classList.toggle('is-active', active);
+          tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        document.getElementById('auth-title').textContent = registering ? 'Create your account' : 'Welcome back';
+        document.getElementById('auth-subtitle').textContent = registering
+          ? 'Join D-TECH Rewards and start earning today.'
+          : 'Sign in to continue to your rewards dashboard.';
+        document.getElementById('auth-submit').textContent = registering ? 'Create account' : 'Sign in';
+        document.getElementById('pw-hint').textContent = registering ? 'At least 6 characters' : '';
+        document.getElementById('password').autocomplete = registering ? 'new-password' : 'current-password';
+        document.getElementById('email-field').hidden = !registering;
+        document.getElementById('whatsapp-field').hidden = !registering;
+        DT.clearErrors(document.getElementById('auth-form'));
+        hideAlert();
+      }
+
+      function showAlert(message) {
+        var alert = document.getElementById('form-alert');
+        document.getElementById('form-alert-text').textContent = message;
+        alert.classList.add('is-visible');
+      }
+      function hideAlert() { document.getElementById('form-alert').classList.remove('is-visible'); }
+
+      function validate() {
+        DT.clearErrors(document.getElementById('auth-form'));
+        var user = document.getElementById('username');
+        var pass = document.getElementById('password');
+        var ok = true;
+        if (!user.value.trim()) { DT.fieldError(user, 'Enter your username.'); ok = false; }
+        if (!pass.value) { DT.fieldError(pass, 'Enter your password.'); ok = false; }
+        else if (mode === 'register' && pass.value.length < 6) {
+          DT.fieldError(pass, 'Use at least 6 characters.'); ok = false;
+        }
+        if (mode === 'register') {
+          var email = document.getElementById('email');
+          if (email.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+            DT.fieldError(email, 'Enter a valid email or leave it blank.'); ok = false;
+          }
+        }
+        return ok;
+      }
+
+      function submit(e) {
+        e.preventDefault();
+        if (!validate()) return;
+        hideAlert();
+
+        var btn = document.getElementById('auth-submit');
+        var payload = {
+          username: document.getElementById('username').value.trim(),
+          password: document.getElementById('password').value
+        };
+        var path = mode === 'register' ? '/register' : '/login';
+
+        if (mode === 'register') {
+          payload.email = document.getElementById('email').value.trim();
+          payload.whatsapp = document.getElementById('whatsapp').value.trim();
         }
 
-        async function login() {
-            const u = document.getElementById('username').value.trim();
-            const p = document.getElementById('password').value.trim();
-            if(!u || !p) return showMessage('Please fill in all fields.', 'error');
+        DT.setLoading(btn, true, mode === 'register' ? 'Creating account…' : 'Signing in…');
 
-            try {
-                const res = await fetch(`${API_URL}/login`, {
-                    method: 'POST',
-                    headers: {'Content-Type': 'application/json'},
-                    body: JSON.stringify({username: u, password: p})
-                });
-                const data = await res.json();
-
-                if(res.ok) {
-                    showMessage('Login successful! Redirecting...', 'success');
-                    localStorage.setItem('dtech_user', JSON.stringify({username: u, token: data.token}));
-                    setTimeout(() => window.location.href = 'dashboard.html', 1000);
-                } else {
-                    showMessage(data.error || 'Login failed.', 'error');
-                }
-            } catch(e) {
-                showMessage('Network error.', 'error');
+        DT.api(path, { method: 'POST', body: JSON.stringify(payload) })
+          .then(function (data) {
+            if (mode === 'register') {
+              DT.toast({ type: 'success', title: 'Account created', message: 'You can sign in now.' });
+              setMode('login');
+              document.getElementById('password').value = '';
+              return;
             }
+            DT.session.set({
+              username: payload.username,
+              token: data.token,
+              points: Number(data.points) || 0
+            });
+            DT.toast({ type: 'success', title: 'Signed in', message: 'Taking you to your dashboard…' });
+            setTimeout(function () { location.href = 'dashboard.html'; }, 650);
+          })
+          .catch(function (err) {
+            showAlert(err.message || 'Something went wrong. Please try again.');
+            if (err.status === 401) DT.fieldError(document.getElementById('password'), 'Incorrect password.');
+          })
+          .then(function () { DT.setLoading(btn, false); });
+      }
+
+      document.querySelectorAll('.auth-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () { setMode(tab.getAttribute('data-mode')); });
+      });
+      document.getElementById('auth-form').addEventListener('submit', submit);
+      document.getElementById('pw-toggle').addEventListener('click', function () {
+        var input = document.getElementById('password');
+        var showing = input.type === 'password';
+        input.type = showing ? 'text' : 'password';
+        this.setAttribute('aria-label', showing ? 'Hide password' : 'Show password');
+        this.innerHTML = DT.icon(showing ? 'eye-off' : 'eye', 'icon');
+        input.focus();
+      });
+
+      DT.ready.then(function () {
+        paintIcons();
+        if (DT.session.get()) {
+          location.replace('dashboard.html');
+          return;
         }
-
-        async function register() {
-            const u = document.getElementById('username').value.trim();
-            const p = document.getElementById('password').value.trim();
-            if(!u || !p) return showMessage('Please fill in all fields.', 'error');
-
-            try {
-                const res = await fetch(`${API_URL}/register`, {
-                    method: 'POST',
-                    headers: {'Content-Type': 'application/json'},
-                    body: JSON.stringify({username: u, password: p})
-                });
-                const data = await res.json();
-
-                if(res.ok) {
-                    showMessage('Account created! You can now log in.', 'success');
-                } else {
-                    showMessage(data.error || 'Registration failed.', 'error');
-                }
-            } catch(e) {
-                showMessage('Network error.', 'error');
-            }
-        }
-
-        
-        if(localStorage.getItem('dtech_user')) {
-            window.location.href = 'dashboard.html';
-        }
-    </script>
+        setMode('login');
+        document.getElementById('username').focus();
+      });
+    })();
+  </script>
 </body>
 </html>

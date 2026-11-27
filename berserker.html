@@ -1,326 +1,222 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script src="https://quge5.com/88/tag.min.js" data-zone="253438" async data-cfasync="false"></script>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/png" href="logo.png">
-    <title>D-TECH Rewards</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg: #020617;
-            --surface: #0f172a;
-            --text-main: #f8fafc;
-            --accent: #d4af37;
-            --success: #10b981;
-            --border: rgba(255, 255, 255, 0.1);
-            --radius: 12px;
-        }
-
-        body {
-            background: var(--bg);
-            color: var(--text-main);
-            font-family: 'Inter', sans-serif;
-            margin: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 20px;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 500px;
-        }
-
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 30px;
-        }
-
-        .header-title-container {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .beta-badge {
-            background: rgba(212, 175, 55, 0.15);
-            color: var(--accent);
-            padding: 4px 8px;
-            border-radius: 6px;
-            font-size: 0.7rem;
-            font-weight: 800;
-            border: 1px solid rgba(212, 175, 55, 0.3);
-            letter-spacing: 0.5px;
-        }
-
-        .points-badge {
-            background: rgba(212, 175, 55, 0.15);
-            color: var(--accent);
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-weight: 700;
-            border: 1px solid rgba(212, 175, 55, 0.3);
-        }
-
-        .ad-card {
-            background: linear-gradient(135deg, var(--surface), #1e293b);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 25px;
-            margin-bottom: 25px;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
-        }
-
-        .ad-card h3 {
-            margin-top: 0;
-            color: var(--text-main);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 1.1rem;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 12px;
-            margin-bottom: 15px;
-        }
-
-        .ad-card p {
-            margin-top: 0;
-            margin-bottom: 10px;
-        }
-
-        .ad-card ul {
-            margin-top: 5px;
-            color: var(--text-muted);
-        }
-
-        .ad-card ul li {
-            margin-bottom: 8px;
-        }
-
-        .back-link {
-            color: #94a3b8;
-            text-decoration: none;
-            font-size: 0.9rem;
-            display: inline-block;
-            margin-top: 20px;
-        }
-
-        .back-link:hover {
-            text-decoration: underline;
-        }
-
-        #toast {
-            position: fixed;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: var(--success);
-            color: white;
-            padding: 10px 20px;
-            border-radius: 20px;
-            font-weight: 700;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.3s;
-            z-index: 2000;
-        }
-    </style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#070b14" />
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+  <title>Earn — D-TECH Rewards</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/app.css" />
+  <script src="https://quge5.com/88/tag.min.js" data-zone="253438" async data-cfasync="false"></script>
 </head>
 <body>
 
-    <div class="container">
-        <header>
-            <div class="header-title-container">
-                <div style="font-weight: 800; font-size: 1.2rem; letter-spacing: 0.5px;">D-TECH REWARDS</div>
-                <div class="beta-badge">BETA</div>
-            </div>
-            <div class="points-badge"><span id="points-display">0</span> pts</div>
-        </header>
-
-        <div id="failed-ad-note" style="display: none; background: #2a1010; border: 1px solid #ef4444; color: #fca5a5; padding: 15px 40px 15px 15px; border-radius: 8px; font-size: 0.9rem; text-align: left; position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); width: 90%; max-width: 400px; z-index: 3000; box-shadow: 0 4px 15px rgba(0,0,0,0.5);">
-            <button onclick="document.getElementById('failed-ad-note').style.display='none'" style="position: absolute; right: 10px; top: 10px; background: none; border: none; color: #fca5a5; font-size: 1.2rem; cursor: pointer; font-weight: bold;">&times;</button>
-            <strong>Action Required:</strong> You need to wait for the ad to fully load and scroll/click. Please spend a few seconds on the ad before returning.
-        </div>
-
-        <div id="network-warning" style="display: none; background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.3); color: #fca5a5; padding: 10px 15px; border-radius: 8px; margin-bottom: 20px; font-size: 0.85rem; text-align: center;">
-            Network warning here
-        </div>
-
-        <div class="ad-card">
-            <h3>
-                <span>🧪</span> Beta Testing
-            </h3>
-            <div style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">
-                <p>This app is currently in beta testing.</p>
-                <p>Ads are automatically presented throughout the app, including:</p>
-                <ul style="padding-left: 20px; margin-bottom: 15px;">
-                    <li>in app push notifications at the top of the screen</li>
-                    <li>Invisible Fullscreen Ads (triggered by clicking where on the screen)</li>
-                    <li>Visible Fullscreen Ads</li>
-                </ul>
-                <p>To help us accurately test the rewards system:</p>
-                <ul style="padding-left: 20px; margin-bottom: 15px;">
-                    <li>Please use the app normally.</li>
-                    <li>Allow each ad enough time to fully load.</li>
-                    <li>If an ad opens, wait a few seconds and interact with it naturally (for example, one tap where appropriate) before returning to D-TECH Rewards.</li>
-                    <li>Do not rapidly open and close ads.</li>
-                    <li>The points displayed are estimates only and may differ from the final rewards calculated from actual advertising revenue.</li>
-                </ul>
-                <p style="margin-bottom: 0;">Thank you for helping us improve D-TECH Rewards.</p>
-            </div>
-        </div>
-
-        <div style="text-align: center;">
-            <a href="dashboard.html" class="back-link">← Back to Dashboard</a>
-        </div>
+  <main class="content" id="page-content">
+    <div class="page-head">
+      <div>
+        <div class="page-head__eyebrow"><span data-icon="zap"></span> Earn rewards</div>
+        <h1>Watch ads, earn points</h1>
+        <p>Ads are presented automatically in the D-TECH app. Let each one load fully before you return.</p>
+      </div>
+      <div class="page-head__actions">
+        <a class="btn btn--secondary" href="dashboard.html"><span data-icon="arrow-left"></span> Dashboard</a>
+      </div>
     </div>
 
-    <div id="toast">Point Added!</div>
+    <div class="stack stack--sm" id="alerts" style="margin-bottom:16px"></div>
 
-    <script>
-        const API_URL = "https://crimson-art-f482.lefa4082.workers.dev";
-        const user = JSON.parse(localStorage.getItem('dtech_user'));
+    <div class="earn-layout">
+      <div class="dash-col">
+        <section class="ad-hero">
+          <div class="ad-hero__inner">
+            <div class="ad-hero__badge"><span data-icon="star"></span> Beta rewards</div>
+            <button class="ad-hero__play" type="button" id="play-btn" aria-label="How earning works"><span data-icon="play"></span></button>
+            <h2>Ads play automatically</h2>
+            <p>Keep the app open, watch ads naturally and come back here to collect your points. No button needed.</p>
+            <div class="ad-hero__actions">
+              <button class="btn btn--primary" type="button" id="how-btn"><span data-icon="help-circle"></span> How earning works</button>
+              <a class="btn btn--secondary" href="help.html">Help centre</a>
+            </div>
+            <div class="ad-hero__status" id="hero-status"><span data-icon="wifi"></span> <span>Watching for completed ads…</span></div>
+          </div>
+        </section>
 
-        if (!user || !user.username) {
-            window.location.href = 'index.html';
-        }
+        <section class="card card--pad">
+          <div class="section-head"><div><div class="card__title"><span data-icon="info"></span> About this beta</div><p>How the rewards system works right now</p></div></div>
+          <div class="prose" style="font-size:.84rem">
+            <p>Ads are automatically presented throughout the app, including in-app push notifications at the top of the screen, invisible fullscreen ads and visible fullscreen ads.</p>
+            <p>To help us test the rewards system accurately, please use the app normally, allow each ad enough time to fully load, and interact with it naturally (for example, one tap where appropriate) before returning to D-TECH Rewards. Avoid rapidly opening and closing ads.</p>
+            <p class="muted">Points shown are estimates and may differ from final rewards calculated from actual advertising revenue. Thank you for helping us improve D-TECH Rewards.</p>
+          </div>
+        </section>
+      </div>
 
-        let basePoints = 0;
+      <div class="earn-side">
+        <section class="card card--pad">
+          <div class="section-head"><div class="card__title"><span data-icon="trend-up"></span> This session</div></div>
+          <div class="earn-stat"><span class="earn-stat__label"><span data-icon="zap"></span> Points earned now</span><span class="earn-stat__value num" id="session-earned">0</span></div>
+          <div class="earn-stat"><span class="earn-stat__label"><span data-icon="clock"></span> Waiting to sync</span><span class="earn-stat__value num" id="session-pending">0</span></div>
+          <div class="earn-stat"><span class="earn-stat__label"><span data-icon="wifi"></span> Connection</span><span class="earn-stat__value" id="session-network">Checking…</span></div>
+          <div class="earn-stat"><span class="earn-stat__label"><span data-icon="wallet"></span> Min. cash out</span><span class="earn-stat__value num">1,000 pts</span></div>
+        </section>
 
-        function getPendingAdWatches() {
-            const match = document.cookie.match(/(?:^|; )pending_navigation_points=([^;]*)/);
-            return match ? parseInt(match[1]) || 0 : 0;
-        }
+        <section class="card card--pad">
+          <div class="section-head"><div><div class="card__title"><span data-icon="history"></span> Recent points</div><p>Points added on this device</p></div></div>
+          <div class="recent-list" id="recent-list">
+            <div class="empty"><div class="empty__text">No points yet — watch an ad in the app to get started.</div></div>
+          </div>
+        </section>
 
-        function getFailedAdCookie() {
-            const match = document.cookie.match(/(?:^|; )ad_watch_failed=([^;]*)/);
-            return match ? parseInt(match[1]) || 0 : 0;
-        }
+        <section class="card card--pad">
+          <div class="section-head"><div class="card__title"><span data-icon="shield"></span> Earning rules</div></div>
+          <div class="rules-list">
+            <div class="rule"><span data-icon="check"></span><span>Spend at least 6 seconds on an ad before returning.</span></div>
+            <div class="rule"><span data-icon="check"></span><span>Wait for the ad to fully load and interact naturally.</span></div>
+            <div class="rule"><span data-icon="check"></span><span>Don't rapidly open and close ads.</span></div>
+            <div class="rule"><span data-icon="check"></span><span>A stronger connection can earn you more points.</span></div>
+          </div>
+        </section>
+      </div>
+    </div>
 
-        async function measureNetworkSpeed() {
-            const startTime = performance.now();
-            try {
-                const response = await fetch(`index.html?cb=${Math.random()}`);
-                await response.text();
-                const duration = performance.now() - startTime;
+    <div class="reward-pop" id="reward-pop" aria-hidden="true"></div>
+  </main>
 
-                if (duration < 800) return 'good';
-                if (duration < 2500) return 'okay';
-                return 'bad';
-            } catch (e) {
-                return 'bad';
-            }
-        }
+  <script src="assets/js/core.js"></script>
+  <script>
+    (function () {
+      var LOG_KEY = 'dtech_earn_log';
+      var user;
+      var basePoints = 0;
+      var checking = false;
+      var sessionEarned = 0;
 
-        let isCheckingPoints = false;
+      DT.ready.then(function () {
+        user = DT.requireAuth();
+        if (!user) return;
+        DT.paintIcons();
+        DT.mountShell('earn', { title: 'Earn', subtitle: 'Watch ads and collect points' });
+        start();
+      });
 
-        async function checkCookieForPoints() {
-            if (isCheckingPoints) return;
-            isCheckingPoints = true;
-
-            try {
-                const failedAd = getFailedAdCookie();
-                if (failedAd > 0) {
-                    document.cookie = `ad_watch_failed=0; path=/; max-age=31536000`;
-                    const note = document.getElementById('failed-ad-note');
-                    if (note) note.style.display = 'block';
-                }
-
-                const pendingAdWatches = getPendingAdWatches();
-                if (pendingAdWatches > 0) {
-                    // Reset cookie so we don't process them again
-                    document.cookie = `pending_navigation_points=0; path=/; max-age=31536000`;
-
-                    let accumulatedLocalPoints = parseInt(localStorage.getItem('dtech_pending_points')) || 0;
-                    let pointsAddedThisTime = 0;
-
-                    // Determine connection speed modifier
-                    const networkStatus = await measureNetworkSpeed();
-                    let multiplier = 1.0;
-                    let connectionType = "good";
-
-                    if (networkStatus === 'okay') {
-                        multiplier = 0.7;
-                        connectionType = "okay";
-                    } else if (networkStatus === 'bad') {
-                        multiplier = 0.5;
-                        connectionType = "bad";
-                    }
-
-                    // Show warning if connection is not good
-                    const networkWarningEl = document.getElementById('network-warning');
-                    if (networkWarningEl) {
-                        if (connectionType === 'okay') {
-                            networkWarningEl.style.display = 'block';
-                            networkWarningEl.innerText = "Network connection is Okay. You are receiving 30% fewer points. Get a better location to get more points!";
-                        } else if (connectionType === 'bad') {
-                            networkWarningEl.style.display = 'block';
-                            networkWarningEl.innerText = "Network connection is Bad. You are receiving 50% fewer points. Get a better location to get more points!";
-                        } else {
-                            networkWarningEl.style.display = 'none';
-                        }
-                    }
-
-                    // Generate random points for each ad watched
-                    for (let i = 0; i < pendingAdWatches; i++) {
-                        let pts = Math.floor(Math.random() * 25) + 1; // Base points 1-25
-                        pts = Math.max(1, Math.round(pts * multiplier)); // Apply multiplier
-                        accumulatedLocalPoints += pts;
-                        pointsAddedThisTime += pts;
-                    }
-
-                    // Save to local storage
-                    localStorage.setItem('dtech_pending_points', accumulatedLocalPoints);
-
-                    // Update Display
-                    document.getElementById('points-display').innerText = basePoints + accumulatedLocalPoints;
-
-                    // Also show toast just in case
-                    showToast(`+${pointsAddedThisTime} Points Added!`);
-                }
-            } finally {
-                isCheckingPoints = false;
-            }
-        }
-
-        async function updatePointsDisplay() {
-            try {
-                const res = await fetch(`${API_URL}/user?username=${encodeURIComponent(user.username)}`);
-                if (res.ok) {
-                    const data = await res.json();
-                    basePoints = data.points;
-                    const localPending = parseInt(localStorage.getItem('dtech_pending_points')) || 0;
-                    document.getElementById('points-display').innerText = basePoints + localPending;
-                }
-            } catch(e) {
-                console.error("Failed to fetch user points", e);
-            }
-        }
-
-        function showToast(msg) {
-            const t = document.getElementById('toast');
-            t.innerText = msg;
-            t.style.opacity = 1;
-            setTimeout(() => t.style.opacity = 0, 3000);
-        }
-
-        // Check for points every second
-        setInterval(checkCookieForPoints, 1000);
-
-        // Also check when tab becomes visible again
-        document.addEventListener('visibilitychange', () => {
-            if (document.visibilityState === 'visible') {
-                checkCookieForPoints();
-            }
+      function start() {
+        renderRecent();
+        updateBalances();
+        checkPoints();
+        DT.measureNetwork().then(function (network) {
+          var label = network === 'good' ? 'Good' : (network === 'okay' ? 'Okay' : 'Poor');
+          document.getElementById('session-network').textContent = label;
         });
+        document.getElementById('how-btn').addEventListener('click', showHow);
+        document.getElementById('play-btn').addEventListener('click', showHow);
+        setInterval(checkPoints, 1000);
+        document.addEventListener('visibilitychange', function () {
+          if (document.visibilityState === 'visible') {
+            checkPoints();
+            updateBalances();
+          }
+        });
+      }
 
-        // Initialize
-        updatePointsDisplay();
-    </script>
+      function getLog() {
+        try { return JSON.parse(localStorage.getItem(LOG_KEY) || '[]'); }
+        catch (e) { return []; }
+      }
+
+      function addLog(points) {
+        var log = getLog();
+        log.unshift({ points: points, ts: Date.now() });
+        localStorage.setItem(LOG_KEY, JSON.stringify(log.slice(0, 6)));
+      }
+
+      function renderRecent() {
+        var host = document.getElementById('recent-list');
+        var log = getLog();
+        if (!log.length) {
+          host.innerHTML = '<div class="empty"><div class="empty__icon"><span data-icon="history"></span></div><div class="empty__text">No points yet — watch an ad in the app to get started.</div></div>';
+        } else {
+          host.innerHTML = log.map(function (item) {
+            var when = new Date(item.ts).toLocaleString('en-ZA', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+            return '<div class="recent-item"><div class="recent-item__icon"><span data-icon="plus"></span></div>' +
+              '<div class="recent-item__meta"><div class="recent-item__title">Ad reward</div><div class="recent-item__sub">' + when + '</div></div>' +
+              '<div class="recent-item__points">+' + DT.format(item.points) + '</div></div>';
+          }).join('');
+        }
+        DT.paintIcons(host);
+      }
+
+      function updateBalances() {
+        DT.fetchBalance().then(function (points) {
+          basePoints = points;
+          DT.setBalance(basePoints + DT.pending.local());
+          document.getElementById('session-pending').textContent = DT.format(DT.pending.local());
+        }).catch(function () {});
+      }
+
+      function popReward(points) {
+        var el = document.getElementById('reward-pop');
+        el.textContent = '+' + DT.format(points);
+        el.classList.remove('is-visible');
+        void el.offsetWidth;
+        el.classList.add('is-visible');
+      }
+
+      function checkPoints() {
+        if (checking) return;
+        checking = true;
+        DT.pending.process(function (earned, network) {
+          sessionEarned += earned;
+          document.getElementById('session-earned').textContent = DT.format(sessionEarned);
+          document.getElementById('session-pending').textContent = DT.format(DT.pending.local());
+          DT.setBalance(basePoints + DT.pending.local());
+          addLog(earned);
+          renderRecent();
+          popReward(earned);
+          DT.toast({ type: 'success', title: '+' + DT.format(earned) + ' points', message: 'Added from your ad watch.' });
+          if (network !== 'good') {
+            DT.notice({
+              host: '#alerts', type: 'warning',
+              html: '<strong>' + (network === 'bad' ? 'Poor' : 'Slow') + ' connection.</strong> You received ' + (network === 'bad' ? '50% fewer' : '30% fewer') + ' points for this ad.'
+            });
+          }
+        }).then(function (result) {
+          if (result.failed) {
+            DT.notice({
+              host: '#alerts', type: 'warning',
+              html: '<strong>That ad didn\'t count.</strong> Let ads fully load and spend a few seconds on them before returning.'
+            });
+            var status = document.getElementById('hero-status');
+            status.classList.add('is-warning');
+            status.querySelector('span:last-child').textContent = 'Last ad was too short — please wait longer';
+          } else if (result.earned > 0) {
+            var status = document.getElementById('hero-status');
+            status.classList.remove('is-warning');
+            status.classList.add('is-success');
+            status.querySelector('span:last-child').textContent = 'Points received — keep watching!';
+          }
+        }).catch(function () {}).then(function () { checking = false; });
+      }
+
+      function showHow() {
+        DT.dialog({
+          title: 'How earning works',
+          description: 'Four simple steps to make sure your ads count.',
+          confirmText: 'Got it',
+          cancelText: 'Close',
+          bodyHtml:
+            '<div class="step-list">' +
+              '<div class="step-item"><div class="step-item__num">1</div><div><div class="step-item__title">An ad appears in the app</div><div class="step-item__text">Ads show as notifications, invisible fullscreen ads or visible fullscreen ads.</div></div></div>' +
+              '<div class="step-item"><div class="step-item__num">2</div><div><div class="step-item__title">Let it load and watch</div><div class="step-item__text">Give it a few seconds and interact naturally where appropriate.</div></div></div>' +
+              '<div class="step-item"><div class="step-item__num">3</div><div><div class="step-item__title">Come back to D-TECH</div><div class="step-item__text">Return here and your points will be added automatically.</div></div></div>' +
+              '<div class="step-item"><div class="step-item__num">4</div><div><div class="step-item__title">Collect on your dashboard</div><div class="step-item__text">Points sync to your account when you visit the dashboard in the app.</div></div></div>' +
+            '</div>'
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

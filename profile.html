@@ -1,120 +1,161 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/png" href="logo.png">
-    <title>Profile - DTech</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg: #020617;
-            --surface: #0f172a;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --primary: #3b82f6;
-            --border: rgba(255, 255, 255, 0.1);
-            --radius: 12px;
-        }
-
-        body {
-            background: var(--bg);
-            color: var(--text-main);
-            font-family: 'Inter', sans-serif;
-            margin: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 20px;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 400px;
-        }
-
-        .card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 30px;
-            text-align: center;
-        }
-
-        .avatar {
-            font-size: 4rem;
-            margin-bottom: 10px;
-        }
-
-        .username {
-            font-size: 1.5rem;
-            font-weight: 800;
-            margin-bottom: 5px;
-            color: var(--primary);
-        }
-
-        .points {
-            font-size: 1.2rem;
-            color: var(--text-muted);
-            margin-bottom: 20px;
-        }
-
-        .points span {
-            font-weight: 700;
-            color: var(--text-main);
-        }
-
-        .back-link {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 0.9rem;
-            display: inline-block;
-            margin-top: 20px;
-        }
-
-        .back-link:hover {
-            text-decoration: underline;
-        }
-    </style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#070b14" />
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+  <title>Profile — D-TECH Rewards</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/app.css" />
 </head>
 <body>
 
-    <div class="container">
-        <div class="card">
-            <div class="avatar">👤</div>
-            <div class="username" id="profile-username">User</div>
-            <div class="points">Total Points: <span id="profile-points">0</span></div>
-        </div>
-
-        <div style="text-align: center;">
-            <a href="dashboard.html" class="back-link">← Back to Dashboard</a>
-        </div>
+  <main class="content" id="page-content">
+    <div class="page-head">
+      <div>
+        <div class="page-head__eyebrow"><span data-icon="user"></span> Your account</div>
+        <h1>Profile</h1>
+        <p>Your account details, balance and reward history.</p>
+      </div>
+      <div class="page-head__actions">
+        <a class="btn btn--primary" href="withdraw.html"><span data-icon="wallet"></span> Cash out</a>
+      </div>
     </div>
 
-    <script>
-        const API_URL = "https://crimson-art-f482.lefa4082.workers.dev";
-        const user = JSON.parse(localStorage.getItem('dtech_user'));
+    <section class="profile-hero">
+      <div class="avatar avatar--lg" data-avatar>M</div>
+      <div class="profile-hero__meta">
+        <div class="profile-hero__name"><span data-username>User</span> <span class="badge badge--active"><span data-icon="check"></span> Active</span></div>
+        <div class="profile-hero__sub">D-TECH Rewards member</div>
+      </div>
+      <div class="profile-hero__balance">
+        <div class="profile-hero__balance-label">Points balance</div>
+        <div class="profile-hero__balance-value num" id="profile-points">0</div>
+        <div class="hint num" id="profile-rand">≈ R0.00</div>
+      </div>
+    </section>
 
-        if (!user || !user.username) {
-            window.location.href = 'index.html';
-        }
+    <div class="profile-grid">
+      <div class="profile-col">
+        <section class="card card--pad">
+          <div class="section-head"><div class="card__title"><span data-icon="user"></span> Account details</div></div>
+          <div class="detail-list">
+            <div class="detail-row"><span class="detail-row__label"><span data-icon="user"></span> Username</span><span class="detail-row__value" data-username>User</span></div>
+            <div class="detail-row"><span class="detail-row__label"><span data-icon="shield"></span> Account status</span><span class="detail-row__value text-success">Active</span></div>
+            <div class="detail-row"><span class="detail-row__label"><span data-icon="zap"></span> Points balance</span><span class="detail-row__value num" id="detail-points">0 pts</span></div>
+            <div class="detail-row"><span class="detail-row__label"><span data-icon="banknote"></span> Rand value</span><span class="detail-row__value num" id="detail-rand">R0.00</span></div>
+            <div class="detail-row"><span class="detail-row__label"><span data-icon="history"></span> Withdrawals made</span><span class="detail-row__value num" id="detail-count">0</span></div>
+            <div class="detail-row"><span class="detail-row__label"><span data-icon="clock"></span> Pending sync</span><span class="detail-row__value num" id="detail-pending">0 pts</span></div>
+          </div>
+        </section>
 
-        document.getElementById('profile-username').innerText = user.username;
+        <section class="card card--pad">
+          <div class="section-head"><div><div class="card__title"><span data-icon="history"></span> Reward history</div><p>Your most recent withdrawal requests</p></div><a class="card__link" href="withdraw.html">View all <span data-icon="chevron-right"></span></a></div>
+          <div class="activity" id="profile-history">
+            <div class="skeleton" style="height:54px"></div><div class="skeleton" style="height:54px"></div>
+          </div>
+        </section>
+      </div>
 
-        async function fetchPoints() {
-            try {
-                const res = await fetch(`${API_URL}/user?username=${encodeURIComponent(user.username)}`);
-                const data = await res.json();
+      <div class="profile-col">
+        <section class="card card--pad">
+          <div class="section-head"><div class="card__title"><span data-icon="zap"></span> Quick actions</div></div>
+          <div class="stack stack--sm">
+            <a class="btn btn--primary btn--block" href="berserker.html"><span data-icon="play"></span> Watch ads & earn</a>
+            <a class="btn btn--secondary btn--block" href="withdraw.html"><span data-icon="wallet"></span> Redeem points</a>
+            <a class="btn btn--secondary btn--block" href="help.html"><span data-icon="help-circle"></span> Help centre</a>
+          </div>
+        </section>
 
-                if (res.ok) {
-                    document.getElementById('profile-points').innerText = data.points;
-                }
-            } catch(e) {
-                console.error("Failed to fetch points", e);
-            }
-        }
+        <section class="card card--pad">
+          <div class="section-head"><div class="card__title"><span data-icon="shield"></span> Security</div></div>
+          <div class="security-list">
+            <div class="security-item"><span data-icon="check-circle"></span><span>Your session is stored only on this device.</span></div>
+            <div class="security-item"><span data-icon="check-circle"></span><span>Point syncing requires the official D-TECH app.</span></div>
+            <div class="security-item"><span data-icon="lock"></span><span>Never share your password or withdrawal details with anyone.</span></div>
+          </div>
+          <hr class="divider" style="margin:16px 0" />
+          <button class="btn btn--danger btn--block" type="button" id="logout-btn"><span data-icon="logout"></span> Sign out</button>
+        </section>
 
-        fetchPoints();
-    </script>
+        <section class="card card--pad">
+          <div class="section-head"><div class="card__title"><span data-icon="info"></span> Need a hand?</div></div>
+          <p class="hint" style="line-height:1.6">Find answers about earning points, withdrawals and the app in our help centre.</p>
+          <a class="card__link" href="help.html" style="margin-top:10px">Open help centre <span data-icon="arrow-right"></span></a>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/js/core.js"></script>
+  <script>
+    (function () {
+      var user;
+
+      DT.ready.then(function () {
+        user = DT.requireAuth();
+        if (!user) return;
+        DT.paintIcons();
+        DT.mountShell('profile', { title: 'Profile', subtitle: 'Your account and settings' });
+        DT.setUserName(user.username);
+        start();
+      });
+
+      function start() {
+        document.getElementById('logout-btn').addEventListener('click', function () {
+          DT.confirm({ title: 'Sign out?', description: 'You will need to sign in again to access your rewards.', confirmText: 'Sign out', danger: true })
+            .then(function (ok) { if (ok) DT.logout(); });
+        });
+        loadPoints();
+        loadHistory();
+      }
+
+      function render(points) {
+        var local = DT.pending.local();
+        var rand = 'R' + (points / 100).toFixed(2);
+        DT.setBalance(points + local);
+        document.getElementById('profile-points').textContent = DT.format(points + local);
+        document.getElementById('profile-rand').textContent = '≈ ' + rand;
+        document.getElementById('detail-points').textContent = DT.format(points) + ' pts';
+        document.getElementById('detail-rand').textContent = rand;
+        document.getElementById('detail-pending').textContent = DT.format(local) + ' pts';
+      }
+
+      function loadPoints() {
+        DT.fetchBalance().then(render).catch(function () {
+          render(DT.pending.local());
+          DT.notice({ host: '#page-content', type: 'warning', html: 'Your live balance could not be loaded. Showing points saved on this device.' });
+        });
+      }
+
+      function loadHistory() {
+        DT.api('/withdrawals?username=' + encodeURIComponent(user.username)).then(function (list) {
+          var host = document.getElementById('profile-history');
+          document.getElementById('detail-count').textContent = String(list.length || 0);
+          if (!list || !list.length) {
+            host.innerHTML = '<div class="empty"><div class="empty__icon"><span data-icon="history"></span></div><div class="empty__title">No withdrawals yet</div><div class="empty__text">When you cash out, requests will appear here.</div></div>';
+            DT.paintIcons(host);
+            return;
+          }
+          var recent = list.slice().sort(function (a, b) { return b.timestamp - a.timestamp; }).slice(0, 4);
+          host.innerHTML = recent.map(function (w) {
+            var paid = w.status === 'paid';
+            var date = new Date(w.timestamp).toLocaleDateString('en-ZA', { day: 'numeric', month: 'short', year: 'numeric' });
+            return '<div class="activity__item">' +
+              '<div class="activity__icon ' + (paid ? 'activity__icon--paid' : 'activity__icon--pending') + '"><span data-icon="' + (paid ? 'check-circle' : 'clock') + '"></span></div>' +
+              '<div class="activity__meta"><div class="activity__title">' + DT.escapeHtml(w.method || 'Withdrawal') + '</div><div class="activity__sub">' + date + ' · ' + (paid ? 'Paid' : 'Pending review') + '</div></div>' +
+              '<div class="activity__amount ' + (paid ? 'activity__amount--paid' : '') + '">R' + DT.escapeHtml(w.amount) + '</div></div>';
+          }).join('');
+          DT.paintIcons(host);
+        }).catch(function () {
+          document.getElementById('profile-history').innerHTML = '<div class="empty"><div class="empty__text">History could not be loaded right now.</div></div>';
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

@@ -1,518 +1,355 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/png" href="logo.png">
-    <title>Withdraw - DTech</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg: #020617;
-            --surface: #0f172a;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --success: #10b981;
-            --danger: #ef4444;
-            --border: rgba(255, 255, 255, 0.1);
-            --radius: 12px;
-            --primary: #3b82f6;
-        }
-
-        body {
-            background: var(--bg);
-            color: var(--text-main);
-            font-family: 'Inter', sans-serif;
-            margin: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 20px;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 450px;
-        }
-
-        .card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 30px;
-            text-align: center;
-        }
-
-        h1 {
-            margin-top: 0;
-            font-size: 1.5rem;
-            color: var(--success);
-        }
-
-        p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            line-height: 1.5;
-        }
-
-        .current-bal {
-            margin-bottom: 20px;
-            font-weight: 600;
-            font-size: 1.2rem;
-        }
-
-        .current-bal span {
-            color: var(--success);
-            font-size: 1.5rem;
-        }
-
-        .method-tabs {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 20px;
-        }
-
-        .method-tab {
-            flex: 1;
-            padding: 10px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: 600;
-            color: var(--text-muted);
-            transition: all 0.2s;
-        }
-
-        .method-tab.active {
-            background: var(--primary);
-            color: white;
-            border-color: var(--primary);
-        }
-
-        .form-group {
-            margin-bottom: 15px;
-            text-align: left;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 5px;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-        }
-
-        .form-group input, .form-group select {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            background: rgba(255, 255, 255, 0.05);
-            color: var(--text-main);
-            box-sizing: border-box;
-            font-family: inherit;
-        }
-
-        .form-group select option {
-            background: var(--surface);
-            color: var(--text-main);
-        }
-
-        button {
-            width: 100%;
-            padding: 15px;
-            background: var(--success);
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-weight: 700;
-            font-size: 1rem;
-            cursor: pointer;
-            margin-top: 10px;
-        }
-
-        button:disabled {
-            background: #334155;
-            color: #94a3b8;
-            cursor: not-allowed;
-        }
-
-        .back-link {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 0.9rem;
-            display: inline-block;
-            margin-top: 20px;
-        }
-
-        .back-link:hover {
-            text-decoration: underline;
-        }
-
-        .dynamic-fields {
-            display: none;
-        }
-
-        .dynamic-fields.active {
-            display: block;
-        }
-
-        .history-section {
-            margin-top: 30px;
-            text-align: left;
-        }
-
-        .history-section h2 {
-            font-size: 1.2rem;
-            color: var(--text-main);
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 10px;
-            margin-bottom: 15px;
-        }
-
-        .history-item {
-            background: rgba(255, 255, 255, 0.05);
-            padding: 12px;
-            border-radius: 8px;
-            margin-bottom: 10px;
-            font-size: 0.9rem;
-            border-left: 3px solid var(--text-muted);
-        }
-
-        .history-item.status-pending { border-left-color: #f59e0b; }
-        .history-item.status-paid { border-left-color: var(--success); }
-
-        .status-badge {
-            float: right;
-            font-size: 0.8rem;
-            padding: 2px 6px;
-            border-radius: 4px;
-            text-transform: uppercase;
-            font-weight: 600;
-        }
-        .status-badge.pending { background: rgba(245, 158, 11, 0.2); color: #f59e0b; }
-        .status-badge.paid { background: rgba(16, 185, 129, 0.2); color: var(--success); }
-
-        .method-info {
-            font-size: 0.85rem;
-            color: var(--primary);
-            margin-bottom: 15px;
-            padding: 10px;
-            background: rgba(59, 130, 246, 0.1);
-            border-radius: 6px;
-        }
-
-    </style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#070b14" />
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+  <title>Withdraw — D-TECH Rewards</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/app.css" />
 </head>
 <body>
 
-    <div class="container">
-        <div class="card">
-            <h1>Cash Out</h1>
-            <p>Exchange your hard-earned points for rewards!</p>
-
-            <div class="current-bal">
-                Balance: <span id="withdraw-points">0</span> pts
-            </div>
-
-            <div class="method-tabs">
-                <div class="method-tab active" onclick="setMethod('Airtime', this)">Airtime</div>
-                <div class="method-tab" onclick="setMethod('Voucher', this)">Voucher</div>
-                <div class="method-tab" onclick="setMethod('Capitec', this)">Capitec</div>
-            </div>
-
-            <div id="info-airtime" class="method-info">Minimum: 1000 Points</div>
-            <div id="info-voucher" class="method-info" style="display:none;">Minimum: 2000 Points</div>
-            <div id="info-capitec" class="method-info" style="display:none;">Minimum: 10000 Points</div>
-
-            <div class="form-group">
-                <label for="withdraw-tier">Select Amount:</label>
-                <select id="withdraw-tier" onchange="checkEligibility()">
-                    <!-- Options populated via JS -->
-                </select>
-            </div>
-
-            <!-- AIRTIME FIELDS -->
-            <div id="fields-Airtime" class="dynamic-fields active">
-                <div class="form-group">
-                    <label>Mobile Number:</label>
-                    <input type="tel" id="airtime-mobile" placeholder="e.g. 082 123 4567">
-                </div>
-                <div class="form-group">
-                    <label>Network Provider:</label>
-                    <select id="airtime-network">
-                        <option value="Vodacom">Vodacom</option>
-                        <option value="MTN">MTN</option>
-                        <option value="Cell C">Cell C</option>
-                        <option value="Telkom">Telkom</option>
-                    </select>
-                </div>
-            </div>
-
-            <!-- VOUCHER FIELDS -->
-            <div id="fields-Voucher" class="dynamic-fields">
-                <div class="form-group">
-                    <label>Mobile Number:</label>
-                    <input type="tel" id="voucher-mobile" placeholder="e.g. 082 123 4567">
-                </div>
-                <div class="form-group">
-                    <label>WhatsApp Number (Required):</label>
-                    <input type="tel" id="voucher-whatsapp" placeholder="For sending the voucher">
-                </div>
-                <div class="form-group">
-                    <label>Voucher Type:</label>
-                    <select id="voucher-type">
-                        <option value="1Voucher">1Voucher</option>
-                        <option value="Blu Voucher">Blu Voucher</option>
-                    </select>
-                </div>
-            </div>
-
-            <!-- CAPITEC FIELDS -->
-            <div id="fields-Capitec" class="dynamic-fields">
-                <div class="form-group">
-                    <label>Recipient Mobile Number:</label>
-                    <input type="tel" id="capitec-mobile" placeholder="e.g. 082 123 4567">
-                </div>
-                <p style="font-size:0.8rem; color:var(--text-muted); text-align:left; margin-top:-5px;">* Sent via Capitec Cash Transfer to this number.</p>
-            </div>
-
-            <button id="withdraw-btn" onclick="submitWithdrawal()" disabled>Request Withdrawal</button>
-        </div>
-
-        <div class="card" style="margin-top: 20px;">
-            <div class="history-section">
-                <h2>Withdrawal History</h2>
-                <div id="history-list">
-                    <p style="color: var(--text-muted); font-size: 0.9rem;">No past withdrawals.</p>
-                </div>
-            </div>
-        </div>
-
-        <div style="text-align: center;">
-            <a href="dashboard.html" class="back-link">← Back to Dashboard</a>
-        </div>
+  <main class="content" id="page-content">
+    <div class="page-head">
+      <div>
+        <div class="page-head__eyebrow"><span data-icon="wallet"></span> Redeem points</div>
+        <h1>Cash out your rewards</h1>
+        <p>Exchange your points for airtime, vouchers or a Capitec cash transfer.</p>
+      </div>
+      <div class="page-head__actions">
+        <a class="btn btn--secondary" href="dashboard.html"><span data-icon="arrow-left"></span> Dashboard</a>
+      </div>
     </div>
 
-    <script>
-        const API_URL = "https://crimson-art-f482.lefa4082.workers.dev";
-        const user = JSON.parse(localStorage.getItem('dtech_user'));
+    <div class="withdraw-layout">
+      <div class="withdraw-main">
+        <section class="card card--pad">
+          <div class="section-head"><div><div class="card__title"><span data-icon="wallet"></span> 1. Choose a method</div><p>Choose how you want to receive your reward</p></div></div>
+          <div class="method-grid" id="method-grid">
+            <button class="method-card is-selected" type="button" data-method="Airtime">
+              <span class="method-card__check"><span data-icon="check"></span></span>
+              <span class="method-card__icon"><span data-icon="smartphone"></span></span>
+              <span class="method-card__title">Airtime</span>
+              <span class="method-card__sub">Vodacom, MTN, Cell C, Telkom</span>
+              <span class="method-card__min">From 1,000 pts</span>
+            </button>
+            <button class="method-card" type="button" data-method="Voucher">
+              <span class="method-card__check"><span data-icon="check"></span></span>
+              <span class="method-card__icon"><span data-icon="ticket"></span></span>
+              <span class="method-card__title">Voucher</span>
+              <span class="method-card__sub">1Voucher or Blu Voucher</span>
+              <span class="method-card__min">From 2,000 pts</span>
+            </button>
+            <button class="method-card" type="button" data-method="Capitec">
+              <span class="method-card__check"><span data-icon="check"></span></span>
+              <span class="method-card__icon"><span data-icon="banknote"></span></span>
+              <span class="method-card__title">Capitec</span>
+              <span class="method-card__sub">Cash transfer to your cellphone</span>
+              <span class="method-card__min">From 10,000 pts</span>
+            </button>
+          </div>
+        </section>
 
-        if (!user || !user.username) {
-            window.location.href = 'index.html';
+        <section class="card card--pad">
+          <div class="section-head"><div><div class="card__title"><span data-icon="star"></span> 2. Select an amount</div><p>100 points = R1</p></div></div>
+          <div class="tier-grid" id="tier-grid"></div>
+        </section>
+
+        <section class="card card--pad">
+          <div class="section-head"><div><div class="card__title"><span data-icon="edit"></span> 3. Where should we send it?</div><p>Double-check these details before submitting</p></div></div>
+
+          <div class="method-fields is-active" data-fields="Airtime">
+            <div class="form-grid">
+              <div class="field">
+                <label class="label" for="airtime-mobile">Mobile number</label>
+                <input class="input" id="airtime-mobile" type="tel" inputmode="tel" placeholder="082 123 4567" autocomplete="tel" />
+                <span class="error-text"></span>
+              </div>
+              <div class="field">
+                <label class="label" for="airtime-network">Network provider</label>
+                <select class="select" id="airtime-network">
+                  <option value="Vodacom">Vodacom</option><option value="MTN">MTN</option>
+                  <option value="Cell C">Cell C</option><option value="Telkom">Telkom</option>
+                </select>
+                <span class="error-text"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="method-fields" data-fields="Voucher">
+            <div class="form-grid">
+              <div class="field">
+                <label class="label" for="voucher-mobile">Mobile number</label>
+                <input class="input" id="voucher-mobile" type="tel" inputmode="tel" placeholder="082 123 4567" autocomplete="tel" />
+                <span class="error-text"></span>
+              </div>
+              <div class="field">
+                <label class="label" for="voucher-whatsapp">WhatsApp number <span class="label__hint">For delivery</span></label>
+                <input class="input" id="voucher-whatsapp" type="tel" inputmode="tel" placeholder="082 123 4567" />
+                <span class="error-text"></span>
+              </div>
+              <div class="field">
+                <label class="label" for="voucher-type">Voucher type</label>
+                <select class="select" id="voucher-type">
+                  <option value="1Voucher">1Voucher</option><option value="Blu Voucher">Blu Voucher</option>
+                </select>
+                <span class="error-text"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="method-fields" data-fields="Capitec">
+            <div class="field">
+              <label class="label" for="capitec-mobile">Recipient mobile number</label>
+              <input class="input" id="capitec-mobile" type="tel" inputmode="tel" placeholder="082 123 4567" autocomplete="tel" />
+              <span class="error-text"></span>
+            </div>
+            <p class="hint" style="margin-top:8px">* Sent via Capitec Cash Transfer to this number. Make sure it is correct.</p>
+          </div>
+        </section>
+
+        <section class="card card--pad">
+          <div class="section-head"><div><div class="card__title"><span data-icon="history"></span> Withdrawal history</div><p>Track the status of your requests</p></div></div>
+          <div class="history-tabs" role="tablist" aria-label="Filter history">
+            <button class="history-tab is-active" type="button" data-filter="all">All</button>
+            <button class="history-tab" type="button" data-filter="pending">Pending</button>
+            <button class="history-tab" type="button" data-filter="paid">Paid</button>
+          </div>
+          <div class="history-list" id="history-list">
+            <div class="skeleton" style="height:64px"></div><div class="skeleton" style="height:64px"></div>
+          </div>
+        </section>
+      </div>
+
+      <aside>
+        <div class="summary">
+          <h3>Order summary</h3>
+          <div class="summary__sub">Review your withdrawal before submitting</div>
+          <div class="summary__rows">
+            <div class="summary__row"><span>Your balance</span><span class="num" id="sum-balance">0 pts</span></div>
+            <div class="summary__row"><span>Reward</span><span id="sum-reward">—</span></div>
+            <div class="summary__row"><span>Method</span><span id="sum-method">Airtime</span></div>
+            <div class="summary__row summary__row--total"><span>Points cost</span><span class="num" id="sum-cost">0 pts</span></div>
+            <div class="summary__row summary__row--remaining"><span>Balance after</span><span class="num" id="sum-remaining">0 pts</span></div>
+          </div>
+          <div class="summary__note"><span data-icon="info"></span><span>Requests are reviewed before payment. You'll see the status update here once it's processed.</span></div>
+          <div class="form-alert form-alert--error" id="withdraw-alert" role="alert"><span data-icon="alert-triangle"></span><span id="withdraw-alert-text"></span></div>
+          <button class="btn btn--primary btn--lg btn--block" type="button" id="withdraw-btn" disabled>Select an amount</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="assets/js/core.js"></script>
+  <script>
+    (function () {
+      var TIERS = [
+        { pts: 1000, rand: 10 }, { pts: 1500, rand: 15 }, { pts: 2000, rand: 20 },
+        { pts: 2500, rand: 25 }, { pts: 3000, rand: 30 }, { pts: 4000, rand: 40 },
+        { pts: 5000, rand: 50 }, { pts: 10000, rand: 100 }, { pts: 15000, rand: 150 },
+        { pts: 20000, rand: 200 }
+      ];
+      var MINIMUMS = { Airtime: 1000, Voucher: 2000, Capitec: 10000 };
+
+      var user, currentPoints = 0, currentMethod = 'Airtime', selectedTier = null;
+      var history = [], filter = 'all', submitting = false;
+
+      DT.ready.then(function () {
+        user = DT.requireAuth();
+        if (!user) return;
+        DT.paintIcons();
+        DT.mountShell('withdraw', { title: 'Withdraw', subtitle: 'Turn points into real rewards' });
+        start();
+      });
+
+      function start() {
+        document.querySelectorAll('[data-method]').forEach(function (card) {
+          card.addEventListener('click', function () { setMethod(card.getAttribute('data-method')); });
+        });
+        document.querySelectorAll('.history-tab').forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            filter = tab.getAttribute('data-filter');
+            document.querySelectorAll('.history-tab').forEach(function (t) { t.classList.toggle('is-active', t === tab); });
+            renderHistory();
+          });
+        });
+        document.getElementById('withdraw-btn').addEventListener('click', submit);
+        refresh();
+      }
+
+      function refresh() {
+        DT.fetchBalance().then(function (points) {
+          currentPoints = points;
+          renderTiers();
+          updateSummary();
+        }).catch(function () {
+          DT.notice({ host: '#page-content', type: 'warning', html: 'Could not refresh your balance. Try revisiting this page.' });
+          renderTiers();
+        });
+        loadHistory();
+      }
+
+      function setMethod(method) {
+        currentMethod = method;
+        selectedTier = null;
+        document.querySelectorAll('[data-method]').forEach(function (c) {
+          c.classList.toggle('is-selected', c.getAttribute('data-method') === method);
+        });
+        document.querySelectorAll('.method-fields').forEach(function (f) {
+          f.classList.toggle('is-active', f.getAttribute('data-fields') === method);
+        });
+        DT.clearErrors(document.getElementById('page-content'));
+        hideAlert();
+        renderTiers();
+        updateSummary();
+      }
+
+      function renderTiers() {
+        var grid = document.getElementById('tier-grid');
+        var min = MINIMUMS[currentMethod];
+        grid.innerHTML = TIERS.filter(function (t) { return t.pts >= min; }).map(function (t) {
+          var affordable = currentPoints >= t.pts;
+          var selected = selectedTier && selectedTier.pts === t.pts;
+          return '<button class="tier' + (selected ? ' is-selected' : '') + '" type="button" data-pts="' + t.pts + '" data-rand="' + t.rand + '"' + (affordable ? '' : ' disabled aria-disabled="true"') + '>' +
+            '<span class="tier__rand">R' + t.rand + '</span>' +
+            '<span class="tier__pts">' + DT.format(t.pts) + ' pts</span>' +
+            '<span class="tier__need">' + (affordable ? 'Available' : 'Need ' + DT.format(t.pts - currentPoints) + ' more') + '</span>' +
+          '</button>';
+        }).join('');
+        grid.querySelectorAll('.tier:not([disabled])').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            selectedTier = { pts: Number(btn.dataset.pts), rand: Number(btn.dataset.rand) };
+            grid.querySelectorAll('.tier').forEach(function (b) { b.classList.toggle('is-selected', b === btn); });
+            hideAlert();
+            updateSummary();
+          });
+        });
+      }
+
+      function updateSummary() {
+        var btn = document.getElementById('withdraw-btn');
+        document.getElementById('sum-balance').textContent = DT.format(currentPoints) + ' pts';
+        document.getElementById('sum-method').textContent = currentMethod;
+        document.getElementById('sum-reward').textContent = selectedTier ? 'R' + selectedTier.rand : '—';
+        document.getElementById('sum-cost').textContent = selectedTier ? DT.format(selectedTier.pts) + ' pts' : '0 pts';
+        document.getElementById('sum-remaining').textContent = selectedTier
+          ? DT.format(Math.max(0, currentPoints - selectedTier.pts)) + ' pts'
+          : DT.format(currentPoints) + ' pts';
+
+        if (!selectedTier) {
+          btn.disabled = true;
+          btn.textContent = 'Select an amount';
+        } else if (currentPoints < selectedTier.pts) {
+          btn.disabled = true;
+          btn.textContent = 'Not enough points';
+        } else {
+          btn.disabled = false;
+          btn.textContent = 'Request R' + selectedTier.rand + ' ' + currentMethod;
+        }
+      }
+
+      function showAlert(message) {
+        document.getElementById('withdraw-alert-text').textContent = message;
+        document.getElementById('withdraw-alert').classList.add('is-visible');
+      }
+      function hideAlert() { document.getElementById('withdraw-alert').classList.remove('is-visible'); }
+
+      function validatePhone(input, label) {
+        var value = input.value.trim().replace(/[\s-]/g, '');
+        if (!value) { DT.fieldError(input, label + ' is required.'); return null; }
+        if (!/^0\d{9}$/.test(value)) { DT.fieldError(input, 'Enter a valid SA number (e.g. 0821234567).'); return null; }
+        return value;
+      }
+
+      function submit() {
+        if (submitting || !selectedTier) return;
+        DT.clearErrors(document.getElementById('page-content'));
+        hideAlert();
+
+        var details = {};
+        if (currentMethod === 'Airtime') {
+          var mobile = validatePhone(document.getElementById('airtime-mobile'), 'Mobile number');
+          if (!mobile) return;
+          details = { mobile: mobile, network: document.getElementById('airtime-network').value };
+        } else if (currentMethod === 'Voucher') {
+          var vm = validatePhone(document.getElementById('voucher-mobile'), 'Mobile number');
+          var wa = validatePhone(document.getElementById('voucher-whatsapp'), 'WhatsApp number');
+          if (!vm || !wa) return;
+          details = { mobile: vm, whatsapp: wa, type: document.getElementById('voucher-type').value };
+        } else {
+          var cm = validatePhone(document.getElementById('capitec-mobile'), 'Mobile number');
+          if (!cm) return;
+          details = { mobile: cm };
         }
 
-        let currentPoints = 0;
-        let currentMethod = 'Airtime';
+        var btn = document.getElementById('withdraw-btn');
+        submitting = true;
+        DT.setLoading(btn, true, 'Submitting…');
 
-        const TIERS = [
-            { pts: 1000, rand: 10 },
-            { pts: 1500, rand: 15 },
-            { pts: 2000, rand: 20 },
-            { pts: 2500, rand: 25 },
-            { pts: 3000, rand: 30 },
-            { pts: 4000, rand: 40 },
-            { pts: 5000, rand: 50 },
-            { pts: 10000, rand: 100 },
-            { pts: 15000, rand: 150 },
-            { pts: 20000, rand: 200 }
-        ];
+        DT.api('/withdraw', {
+          method: 'POST',
+          body: JSON.stringify({
+            username: user.username, token: user.token,
+            points: selectedTier.pts, amount: selectedTier.rand,
+            method: currentMethod, details: details
+          })
+        }).then(function () {
+          DT.toast({ type: 'success', title: 'Request submitted', message: 'Your ' + currentMethod + ' request is being reviewed.' });
+          document.querySelectorAll('.method-fields input').forEach(function (i) { i.value = ''; });
+          selectedTier = null;
+          refresh();
+        }).catch(function (err) {
+          showAlert(err.message || 'Could not submit your request. Please try again.');
+        }).then(function () {
+          submitting = false;
+          DT.setLoading(btn, false);
+          updateSummary();
+        });
+      }
 
-        const MINIMUMS = {
-            'Airtime': 1000,
-            'Voucher': 2000,
-            'Capitec': 10000
-        };
+      function loadHistory() {
+        DT.api('/withdrawals?username=' + encodeURIComponent(user.username)).then(function (list) {
+          history = Array.isArray(list) ? list : [];
+          renderHistory();
+        }).catch(function () {
+          document.getElementById('history-list').innerHTML = '<div class="empty"><div class="empty__text">History could not be loaded right now.</div></div>';
+        });
+      }
 
-        function setMethod(method, eventElement) {
-            currentMethod = method;
+      function renderHistory() {
+        var host = document.getElementById('history-list');
+        var items = history.slice().sort(function (a, b) { return b.timestamp - a.timestamp; })
+          .filter(function (w) { return filter === 'all' || w.status === filter; });
 
-            // Tabs UI
-            document.querySelectorAll('.method-tab').forEach(t => t.classList.remove('active'));
-            if (eventElement) {
-                eventElement.classList.add('active');
-            } else {
-                document.querySelector(`.method-tab[onclick*="${method}"]`).classList.add('active');
-            }
-
-            // Fields UI
-            document.querySelectorAll('.dynamic-fields').forEach(f => f.classList.remove('active'));
-            document.getElementById('fields-' + method).classList.add('active');
-
-            // Info UI
-            document.querySelectorAll('.method-info').forEach(i => i.style.display = 'none');
-            document.getElementById('info-' + method.toLowerCase()).style.display = 'block';
-
-            populateTiers();
-            checkEligibility();
+        if (!items.length) {
+          host.innerHTML = '<div class="empty"><div class="empty__icon"><span data-icon="history"></span></div><div class="empty__title">Nothing here yet</div><div class="empty__text">' +
+            (filter === 'all' ? 'Your withdrawal requests will appear here.' : 'No ' + filter + ' requests.') + '</div></div>';
+        } else {
+          host.innerHTML = items.map(function (w) {
+            var paid = w.status === 'paid';
+            var d = w.details || {};
+            var info = w.method === 'Airtime' ? (d.network || '') + ' · ' + (d.mobile || '')
+              : w.method === 'Voucher' ? (d.type || '') + ' · WhatsApp: ' + (d.whatsapp || d.mobile || '')
+              : w.method === 'Capitec' ? 'Send to: ' + (d.mobile || '') : '';
+            var date = new Date(w.timestamp).toLocaleDateString('en-ZA', { day: 'numeric', month: 'short', year: 'numeric' });
+            return '<div class="history-item history-item--' + (paid ? 'paid' : 'pending') + '">' +
+              '<div class="history-item__icon"><span data-icon="' + (paid ? 'check-circle' : 'clock') + '"></span></div>' +
+              '<div class="history-item__meta"><div class="history-item__top"><span class="history-item__title">' + DT.escapeHtml(w.method || 'Withdrawal') + '</span>' +
+              '<span class="badge badge--' + (paid ? 'paid' : 'pending') + '">' + (paid ? 'Paid' : 'Pending') + '</span></div>' +
+              '<div class="history-item__sub">' + date + ' · ' + DT.escapeHtml(info) + '</div>' +
+              '<div class="history-item__details">' + DT.format(w.points) + ' points spent</div></div>' +
+              '<div class="history-item__right"><div class="history-item__amount">R' + DT.escapeHtml(w.amount) + '</div></div>' +
+            '</div>';
+          }).join('');
         }
-
-        function populateTiers() {
-            const select = document.getElementById('withdraw-tier');
-            select.innerHTML = '';
-
-            const min = MINIMUMS[currentMethod];
-
-            TIERS.forEach(tier => {
-                if(tier.pts >= min) {
-                    const opt = document.createElement('option');
-                    opt.value = tier.pts + ',' + tier.rand;
-                    opt.innerText = `${tier.pts} Points = R${tier.rand}`;
-                    select.appendChild(opt);
-                }
-            });
-        }
-
-        async function fetchPoints() {
-            try {
-                const res = await fetch(`${API_URL}/user?username=${encodeURIComponent(user.username)}`);
-                const data = await res.json();
-
-                if (res.ok) {
-                    currentPoints = data.points;
-                    document.getElementById('withdraw-points').innerText = currentPoints;
-                    checkEligibility();
-                }
-            } catch(e) {
-                console.error("Failed to fetch points", e);
-            }
-        }
-
-        function checkEligibility() {
-            const btn = document.getElementById('withdraw-btn');
-            const tierVal = document.getElementById('withdraw-tier').value;
-
-            if(!tierVal) {
-                btn.disabled = true;
-                btn.innerText = "Select an amount";
-                return;
-            }
-
-            const requiredPoints = parseInt(tierVal.split(',')[0]);
-
-            if (currentPoints >= requiredPoints) {
-                btn.disabled = false;
-                btn.innerText = `Request R${tierVal.split(',')[1]} ${currentMethod}`;
-            } else {
-                btn.disabled = true;
-                btn.innerText = "Not Enough Points";
-            }
-        }
-
-        async function fetchHistory() {
-            try {
-                const res = await fetch(`${API_URL}/withdrawals?username=${encodeURIComponent(user.username)}`);
-                const data = await res.json();
-
-                if (res.ok) {
-                    const list = document.getElementById('history-list');
-                    if (data.length === 0) {
-                        list.innerHTML = '<p style="color: var(--text-muted); font-size: 0.9rem;">No past withdrawals.</p>';
-                        return;
-                    }
-
-                    list.innerHTML = '';
-                    data.sort((a, b) => b.timestamp - a.timestamp).forEach(w => {
-                        const statusClass = w.status === 'paid' ? 'paid' : 'pending';
-
-                        let infoStr = '';
-                        if(w.method === 'Airtime') infoStr = `${w.details.network} - ${w.details.mobile}`;
-                        if(w.method === 'Voucher') infoStr = `${w.details.type} - WhatsApp: ${w.details.whatsapp}`;
-                        if(w.method === 'Capitec') infoStr = `Send to: ${w.details.mobile}`;
-
-                        list.innerHTML += `
-                            <div class="history-item status-${statusClass}">
-                                <span class="status-badge ${statusClass}">${w.status}</span>
-                                <strong>R${w.amount}</strong> via ${w.method}<br>
-                                <span style="color: var(--text-muted); font-size: 0.8rem;">${infoStr}</span><br>
-                                <span style="color: var(--text-muted); font-size: 0.75rem;">Cost: ${w.points} pts</span>
-                            </div>
-                        `;
-                    });
-                }
-            } catch(e) {
-                console.error("Failed to fetch history", e);
-            }
-        }
-
-        async function submitWithdrawal() {
-            const btn = document.getElementById('withdraw-btn');
-            const tierVal = document.getElementById('withdraw-tier').value;
-
-            if (!tierVal) {
-                alert("Please select a valid amount.");
-                return;
-            }
-
-            const [pointsStr, amountStr] = tierVal.split(',');
-            const points = parseInt(pointsStr);
-            const amount = parseInt(amountStr);
-
-            if (isNaN(points) || isNaN(amount)) {
-                alert("Invalid withdrawal amount selected. Please try refreshing the page.");
-                return;
-            }
-
-            let details = {};
-
-            if (currentMethod === 'Airtime') {
-                const mob = document.getElementById('airtime-mobile').value.trim();
-                const net = document.getElementById('airtime-network').value;
-                if(!mob) return alert("Please enter mobile number.");
-                details = { mobile: mob, network: net };
-            }
-            else if (currentMethod === 'Voucher') {
-                const mob = document.getElementById('voucher-mobile').value.trim();
-                const wa = document.getElementById('voucher-whatsapp').value.trim();
-                const type = document.getElementById('voucher-type').value;
-                if(!mob) return alert("Please enter mobile number.");
-                if(!wa) return alert("Please enter WhatsApp number for voucher delivery.");
-                details = { mobile: mob, whatsapp: wa, type: type };
-            }
-            else if (currentMethod === 'Capitec') {
-                const mob = document.getElementById('capitec-mobile').value.trim();
-                if(!mob) return alert("Please enter recipient mobile number.");
-                details = { mobile: mob };
-            }
-
-            btn.disabled = true;
-            btn.innerText = "Processing...";
-
-            try {
-                const res = await fetch(`${API_URL}/withdraw`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        username: user.username,
-                        token: user.token,
-                        points: points,
-                        amount: amount,
-                        method: currentMethod,
-                        details: details
-                    })
-                });
-
-                const data = await res.json();
-
-                if (res.ok) {
-                    alert("Withdrawal requested successfully!");
-                    // Clear inputs
-                    document.querySelectorAll('input').forEach(i => i.value = '');
-                    fetchPoints();
-                    fetchHistory();
-                } else {
-                    alert(data.error || "Failed to request withdrawal.");
-                    checkEligibility();
-                }
-            } catch(e) {
-                alert("Network error.");
-                checkEligibility();
-            }
-        }
-
-        populateTiers();
-        fetchPoints();
-        fetchHistory();
-    </script>
+        DT.paintIcons(host);
+      }
+    })();
+  </script>
 </body>
 </html>

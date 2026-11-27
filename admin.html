@@ -1,396 +1,312 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/png" href="logo.png">
-    <title>Admin - DTech</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg: #f8fafc;
-            --surface: #ffffff;
-            --text-main: #0f172a;
-            --text-muted: #64748b;
-            --primary: #3b82f6;
-            --danger: #ef4444;
-            --success: #10b981;
-            --border: #e2e8f0;
-            --radius: 8px;
-        }
-
-        body {
-            background: var(--bg);
-            color: var(--text-main);
-            font-family: 'Inter', sans-serif;
-            margin: 0;
-            padding: 20px;
-        }
-
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-        }
-
-        .card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 20px;
-            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
-            overflow-x: auto;
-            margin-bottom: 20px;
-        }
-
-        .btn-paid { background: #dcfce7; color: #15803d; }
-        .badge {
-            padding: 4px 8px;
-            border-radius: 4px;
-            font-size: 0.75rem;
-            font-weight: 600;
-            text-transform: uppercase;
-        }
-        .badge-pending { background: #fef3c7; color: #d97706; }
-        .badge-paid { background: #dcfce7; color: #15803d; }
-
-        .method-badge {
-            background: #e0f2fe;
-            color: #0369a1;
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-size: 0.75rem;
-            font-weight: bold;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        th, td {
-            text-align: left;
-            padding: 12px;
-            border-bottom: 1px solid var(--border);
-        }
-
-        th {
-            color: var(--text-muted);
-            font-weight: 600;
-            text-transform: uppercase;
-            font-size: 0.85rem;
-        }
-
-        .action-btn {
-            padding: 6px 12px;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 0.8rem;
-            font-weight: 600;
-            margin-right: 5px;
-        }
-
-        .btn-edit { background: #e0f2fe; color: #0284c7; }
-        .btn-ban { background: #fef3c7; color: #d97706; }
-        .btn-unban { background: #dcfce7; color: #15803d; }
-        .btn-delete { background: #fee2e2; color: #b91c1c; }
-
-        .banned-row {
-            opacity: 0.6;
-            background: #f8fafc;
-        }
-
-        .back-link {
-            color: var(--primary);
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        .details-box {
-            font-size: 0.85rem;
-            background: #f8fafc;
-            padding: 8px;
-            border-radius: 4px;
-            border: 1px solid #e2e8f0;
-            margin-top: 4px;
-        }
-        .details-box strong {
-            color: #334155;
-        }
-    </style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#070b14" />
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+  <title>Admin Console — D-TECH Rewards</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/app.css" />
 </head>
 <body>
 
-    <div class="container">
-        <div class="header">
-            <h2>Admin Console</h2>
-            <a href="dashboard.html" class="back-link">Back to App</a>
-        </div>
-
-        <div class="card">
-            <h3>Admin Authentication</h3>
-            <div style="display: flex; gap: 10px; align-items: center;">
-                <input type="password" id="admin-secret-input" placeholder="Enter Admin Secret" style="padding: 8px; border: 1px solid var(--border); border-radius: var(--radius); flex-grow: 1; max-width: 300px;">
-                <button onclick="saveAdminSecret()" class="action-btn btn-paid" style="margin: 0; padding: 8px 16px;">Save & Reload</button>
-            </div>
-        </div>
-
-        <div class="card">
-            <h3>Withdrawal Requests</h3>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Date</th>
-                        <th>User</th>
-                        <th>Amount</th>
-                        <th>Method</th>
-                        <th>Fulfillment Details</th>
-                        <th>Status</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
-                <tbody id="withdrawals-list">
-                    <tr><td colspan="7">Loading withdrawals...</td></tr>
-                </tbody>
-            </table>
-        </div>
-
-        <div class="card">
-            <h3>Users</h3>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Username</th>
-                        <th>Points</th>
-                        <th>Status</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
-                <tbody id="users-list">
-                    <tr><td colspan="4">Loading users...</td></tr>
-                </tbody>
-            </table>
-        </div>
+  <main class="content" id="page-content">
+    <div class="page-head">
+      <div>
+        <div class="page-head__eyebrow"><span data-icon="shield"></span> Administration</div>
+        <h1>Admin console</h1>
+        <p>Manage users, review balances and process withdrawal requests.</p>
+      </div>
+      <div class="page-head__actions">
+        <a class="btn btn--secondary" href="dashboard.html"><span data-icon="arrow-left"></span> Back to app</a>
+      </div>
     </div>
 
-    <script>
-        const API_URL = "https://crimson-art-f482.lefa4082.workers.dev";
+    <div class="stat-grid">
+      <div class="stat"><div class="stat__label"><span data-icon="users"></span> Total users</div><div class="stat__value num" id="stat-users">—</div></div>
+      <div class="stat"><div class="stat__label"><span data-icon="clock"></span> Pending requests</div><div class="stat__value num" id="stat-pending">—</div></div>
+      <div class="stat"><div class="stat__label"><span data-icon="check-circle"></span> Paid out</div><div class="stat__value num" id="stat-paid">—</div></div>
+      <div class="stat"><div class="stat__label"><span data-icon="ban"></span> Banned users</div><div class="stat__value num" id="stat-banned">—</div></div>
+    </div>
 
-        function getAdminSecret() {
-            return localStorage.getItem('dtech_admin_secret') || '';
-        }
+    <section class="card card--pad" style="margin-bottom:18px">
+      <div class="admin-head">
+        <div><div class="card__title"><span data-icon="lock"></span> Admin access</div><p class="hint" style="margin-top:4px">Enter the admin secret to unlock management tools on this device.</p></div>
+        <span class="badge badge--neutral" id="auth-badge">Locked</span>
+      </div>
+      <div class="admin-auth" style="margin-top:16px">
+        <div class="field">
+          <label class="label" for="admin-secret-input">Admin secret</label>
+          <input class="input" id="admin-secret-input" type="password" placeholder="Enter admin secret" autocomplete="off" />
+          <span class="error-text"></span>
+        </div>
+        <button class="btn btn--primary" type="button" id="save-secret">Unlock console</button>
+      </div>
+    </section>
 
-        function saveAdminSecret() {
-            const secret = document.getElementById('admin-secret-input').value;
-            localStorage.setItem('dtech_admin_secret', secret);
-            loadUsers();
-            loadWithdrawals();
-        }
+    <section class="card card--pad" style="margin-bottom:18px">
+      <div class="admin-head">
+        <div><div class="card__title"><span data-icon="banknote"></span> Withdrawal requests</div><p class="hint" style="margin-top:4px">Review and mark requests as paid once funds are sent.</p></div>
+        <div class="history-tabs" style="margin:0">
+          <button class="history-tab is-active" type="button" data-wfilter="all">All</button>
+          <button class="history-tab" type="button" data-wfilter="pending">Pending</button>
+          <button class="history-tab" type="button" data-wfilter="paid">Paid</button>
+        </div>
+      </div>
+      <div class="table-wrap" style="margin-top:16px">
+        <table class="table">
+          <thead><tr><th>Date</th><th>User</th><th>Amount</th><th>Method</th><th>Fulfilment details</th><th>Status</th><th class="cell-right">Actions</th></tr></thead>
+          <tbody id="withdrawals-list"><tr><td colspan="7">Loading requests…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
 
-        // Initialize secret input on load
-        window.addEventListener('DOMContentLoaded', () => {
-            const secret = getAdminSecret();
-            if (secret) {
-                document.getElementById('admin-secret-input').value = secret;
-            }
+    <section class="card card--pad">
+      <div class="admin-head">
+        <div><div class="card__title"><span data-icon="users"></span> Users</div><p class="hint" style="margin-top:4px">Edit balances, suspend or remove accounts.</p></div>
+        <div class="field" style="min-width:220px;max-width:280px">
+          <input class="input" id="user-search" type="search" placeholder="Search users…" aria-label="Search users" />
+        </div>
+      </div>
+      <div class="table-wrap" style="margin-top:16px">
+        <table class="table">
+          <thead><tr><th>Username</th><th>Points</th><th>Status</th><th class="cell-right">Actions</th></tr></thead>
+          <tbody id="users-list"><tr><td colspan="4">Loading users…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/core.js"></script>
+  <script>
+    (function () {
+      var users = [], withdrawals = [], wFilter = 'all', search = '', authorized = false;
+
+      DT.ready.then(function () {
+        DT.paintIcons();
+        DT.mountDocHeader('admin');
+        start();
+      });
+
+      function getSecret() { return localStorage.getItem('dtech_admin_secret') || ''; }
+      function setSecret(value) { localStorage.setItem('dtech_admin_secret', value); }
+
+      function start() {
+        document.getElementById('admin-secret-input').value = getSecret();
+        document.getElementById('save-secret').addEventListener('click', saveSecret);
+        document.getElementById('admin-secret-input').addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') saveSecret();
         });
+        document.getElementById('user-search').addEventListener('input', function () {
+          search = this.value.trim().toLowerCase();
+          renderUsers();
+        });
+        document.querySelectorAll('[data-wfilter]').forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            wFilter = tab.getAttribute('data-wfilter');
+            document.querySelectorAll('[data-wfilter]').forEach(function (t) { t.classList.toggle('is-active', t === tab); });
+            renderWithdrawals();
+          });
+        });
+        updateBadge();
+        loadAll();
+      }
 
-        async function loadUsers() {
-            try {
-                const res = await fetch(`${API_URL}/admin/users`, {
-                    headers: { 'X-Admin-Secret': getAdminSecret() }
+      function updateBadge() {
+        var badge = document.getElementById('auth-badge');
+        badge.textContent = authorized ? 'Unlocked' : (getSecret() ? 'Checking…' : 'Locked');
+        badge.className = 'badge badge--' + (authorized ? 'success' : 'neutral');
+      }
+
+      function saveSecret() {
+        var input = document.getElementById('admin-secret-input');
+        var value = input.value.trim();
+        if (!value) {
+          DT.fieldError(input, 'Enter the admin secret.');
+          return;
+        }
+        DT.fieldError(input, '');
+        setSecret(value);
+        updateBadge();
+        DT.setLoading(document.getElementById('save-secret'), true, 'Checking…');
+        loadAll().then(function () {
+          if (authorized) {
+            DT.toast({ type: 'success', title: 'Console unlocked', message: 'Admin data loaded.' });
+          } else {
+            DT.toast({ type: 'error', title: 'Access denied', message: 'Check the admin secret and try again.' });
+          }
+          updateBadge();
+        }).then(function () {
+          DT.setLoading(document.getElementById('save-secret'), false);
+        });
+      }
+
+      function loadAll() {
+        return Promise.all([loadUsers(), loadWithdrawals()]).then(function () { updateBadge(); });
+      }
+
+      function headers() { return { 'X-Admin-Secret': getSecret() }; }
+
+      function loadUsers() {
+        return DT.api('/admin/users', { headers: headers() }).then(function (list) {
+          users = Array.isArray(list) ? list : [];
+          authorized = true;
+          renderUsers();
+          renderStats();
+        }).catch(function (err) {
+          authorized = false;
+          document.getElementById('users-list').innerHTML = '<tr><td colspan="4" class="text-danger">' +
+            (err.status === 403 ? 'Unauthorized — check your admin secret.' : 'Could not load users.') + '</td></tr>';
+        });
+      }
+
+      function loadWithdrawals() {
+        return DT.api('/admin/withdrawals', { headers: headers() }).then(function (list) {
+          withdrawals = Array.isArray(list) ? list : [];
+          renderWithdrawals();
+          renderStats();
+        }).catch(function (err) {
+          document.getElementById('withdrawals-list').innerHTML = '<tr><td colspan="7" class="text-danger">' +
+            (err.status === 403 ? 'Unauthorized — check your admin secret.' : 'Could not load requests.') + '</td></tr>';
+        });
+      }
+
+      function renderStats() {
+        var pending = withdrawals.filter(function (w) { return w.status !== 'paid'; }).length;
+        var paid = withdrawals.filter(function (w) { return w.status === 'paid'; });
+        var total = paid.reduce(function (sum, w) { return sum + (Number(w.amount) || 0); }, 0);
+        var banned = users.filter(function (u) { return u.is_banned; }).length;
+        document.getElementById('stat-users').textContent = DT.format(users.length);
+        document.getElementById('stat-pending').textContent = DT.format(pending);
+        document.getElementById('stat-paid').textContent = 'R' + DT.format(total);
+        document.getElementById('stat-banned').textContent = DT.format(banned);
+      }
+
+      function detailsHtml(method, details) {
+        var d = details || {};
+        if (method === 'Airtime') return '<div><b>Network:</b> ' + DT.escapeHtml(d.network || '—') + '</div><div><b>Mobile:</b> ' + DT.escapeHtml(d.mobile || '—') + '</div>';
+        if (method === 'Voucher') return '<div><b>Type:</b> ' + DT.escapeHtml(d.type || '—') + '</div><div><b>WhatsApp:</b> ' + DT.escapeHtml(d.whatsapp || d.mobile || '—') + '</div>';
+        if (method === 'Capitec') return '<div><b>Send to:</b> ' + DT.escapeHtml(d.mobile || '—') + '</div>';
+        return '<span class="muted">Legacy request</span>';
+      }
+
+      function renderWithdrawals() {
+        var tbody = document.getElementById('withdrawals-list');
+        var list = withdrawals.filter(function (w) { return wFilter === 'all' || w.status === wFilter; })
+          .sort(function (a, b) { return b.timestamp - a.timestamp; });
+
+        if (!list.length) {
+          tbody.innerHTML = '<tr><td colspan="7" class="muted">' + (wFilter === 'all' ? 'No requests found.' : 'No ' + wFilter + ' requests.') + '</td></tr>';
+          return;
+        }
+        tbody.innerHTML = list.map(function (w) {
+          var paid = w.status === 'paid';
+          var name = DT.escapeHtml(w.username);
+          var date = new Date(w.timestamp).toLocaleString('en-ZA', { dateStyle: 'medium', timeStyle: 'short' });
+          return '<tr>' +
+            '<td><small>' + date + '</small></td>' +
+            '<td class="cell-strong">' + name + '</td>' +
+            '<td class="cell-strong">R' + DT.escapeHtml(w.amount) + '<br><small>' + DT.format(w.points) + ' pts</small></td>' +
+            '<td><span class="badge badge--info">' + DT.escapeHtml(w.method || 'Legacy') + '</span></td>' +
+            '<td><div class="table-details">' + detailsHtml(w.method, w.details) + '</div></td>' +
+            '<td><span class="badge badge--' + (paid ? 'paid' : 'pending') + '">' + (paid ? 'Paid' : 'Pending') + '</span></td>' +
+            '<td class="cell-right">' + (paid ? '<span class="muted">Done</span>' :
+              '<button class="btn btn--success btn--sm" type="button" data-mark-paid="' + DT.escapeHtml(w.id) + '">Mark paid</button>') + '</td>' +
+          '</tr>';
+        }).join('');
+        tbody.querySelectorAll('[data-mark-paid]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            DT.confirm({
+              title: 'Mark as paid?',
+              description: 'Confirm that this withdrawal has been sent to the user.',
+              confirmText: 'Mark as paid', danger: true
+            }).then(function (ok) {
+              if (ok) withdrawalAction(btn.getAttribute('data-mark-paid'), 'paid');
+            });
+          });
+        });
+      }
+
+      function renderUsers() {
+        var tbody = document.getElementById('users-list');
+        var list = users.filter(function (u) { return !search || String(u.username).toLowerCase().indexOf(search) !== -1; });
+        if (!list.length) {
+          tbody.innerHTML = '<tr><td colspan="4" class="muted">' + (search ? 'No users match your search.' : 'No users found.') + '</td></tr>';
+          return;
+        }
+        tbody.innerHTML = list.map(function (u) {
+          var name = DT.escapeHtml(u.username);
+          return '<tr' + (u.is_banned ? ' class="is-muted"' : '') + ' data-row-user="' + name + '">' +
+            '<td class="cell-strong">' + name + '</td>' +
+            '<td class="num">' + DT.format(u.points || 0) + ' pts</td>' +
+            '<td>' + (u.is_banned ? '<span class="badge badge--danger">Banned</span>' : '<span class="badge badge--active">Active</span>') + '</td>' +
+            '<td><div class="admin-cell-actions">' +
+              '<button class="btn btn--secondary btn--sm" type="button" data-action="edit" data-user="' + name + '" data-points="' + (u.points || 0) + '">Edit pts</button>' +
+              '<button class="btn btn--sm ' + (u.is_banned ? 'btn--success' : 'btn--danger') + '" type="button" data-action="' + (u.is_banned ? 'unban' : 'ban') + '" data-user="' + name + '">' + (u.is_banned ? 'Unban' : 'Ban') + '</button>' +
+              '<button class="btn btn--danger btn--sm" type="button" data-action="delete" data-user="' + name + '">Delete</button>' +
+            '</div></td></tr>';
+        }).join('');
+        tbody.querySelectorAll('[data-action]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var action = btn.getAttribute('data-action');
+            var username = btn.getAttribute('data-user');
+            if (action === 'edit') {
+              DT.prompt({ title: 'Edit points', label: 'New balance for ' + username, value: btn.getAttribute('data-points'), type: 'number' })
+                .then(function (value) {
+                  if (value === null) return;
+                  var points = parseInt(value, 10);
+                  if (isNaN(points) || points < 0) return DT.alert({ title: 'Invalid value', description: 'Enter a positive whole number.' });
+                  userAction(username, 'edit_balance', points);
                 });
-
-                if (res.status === 403) {
-                    document.getElementById('users-list').innerHTML = '<tr><td colspan="4" style="color:red; font-weight:bold;">Unauthorized: Invalid Admin Secret.</td></tr>';
-                    return;
-                }
-
-                const users = await res.json();
-
-                const tbody = document.getElementById('users-list');
-                tbody.innerHTML = '';
-
-                if (users.length === 0) {
-                    tbody.innerHTML = '<tr><td colspan="4">No users found.</td></tr>';
-                    return;
-                }
-
-                users.forEach(user => {
-                    const tr = document.createElement('tr');
-                    if (user.is_banned) tr.className = 'banned-row';
-
-                    tr.innerHTML = `
-                        <td><strong>${user.username}</strong></td>
-                        <td>${user.points} pts</td>
-                        <td>
-                            ${user.is_banned ? '<span style="color:#ef4444; font-weight:bold;">Banned</span>' : '<span style="color:#10b981;">Active</span>'}
-                        </td>
-                        <td>
-                            <button class="action-btn btn-edit" onclick="editBalance('${user.username}', ${user.points})">Edit Pts</button>
-                            ${user.is_banned
-                                ? `<button class="action-btn btn-unban" onclick="userAction('${user.username}', 'unban')">Unban</button>`
-                                : `<button class="action-btn btn-ban" onclick="userAction('${user.username}', 'ban')">Ban</button>`
-                            }
-                            <button class="action-btn btn-delete" onclick="userAction('${user.username}', 'delete')">Delete</button>
-                        </td>
-                    `;
-                    tbody.appendChild(tr);
-                });
-            } catch(e) {
-                document.getElementById('users-list').innerHTML = '<tr><td colspan="4" style="color:red;">Error loading users.</td></tr>';
+              return;
             }
-        }
-
-        async function editBalance(username, currentPoints) {
-            const newPts = prompt(`Enter new points for ${username}:`, currentPoints);
-            if (newPts === null || newPts === "") return;
-
-            const points = parseInt(newPts);
-            if (isNaN(points)) return alert("Please enter a valid number.");
-
-            await userAction(username, 'edit_balance', points);
-        }
-
-        async function userAction(username, action, value = null) {
             if (action === 'delete') {
-                if (!confirm(`Are you sure you want to permanently delete ${username}?`)) return;
+              DT.confirm({
+                title: 'Delete ' + username + '?',
+                description: 'This permanently removes the account and cannot be undone.',
+                confirmText: 'Delete account', danger: true
+              }).then(function (ok) { if (ok) userAction(username, 'delete'); });
+              return;
             }
+            DT.confirm({
+              title: action === 'ban' ? 'Ban ' + username + '?' : 'Unban ' + username + '?',
+              description: action === 'ban' ? 'They will no longer be able to sign in or sync points.' : 'They will regain access to their account.',
+              confirmText: action === 'ban' ? 'Ban user' : 'Unban user', danger: action === 'ban'
+            }).then(function (ok) { if (ok) userAction(username, action); });
+          });
+        });
+      }
 
-            try {
-                const res = await fetch(`${API_URL}/admin/action`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'X-Admin-Secret': getAdminSecret()
-                    },
-                    body: JSON.stringify({ username, action, value })
-                });
+      function userAction(username, action, value) {
+        return DT.api('/admin/action', {
+          method: 'POST',
+          headers: headers(),
+          body: JSON.stringify({ username: username, action: action, value: value == null ? null : value })
+        }).then(function () {
+          DT.toast({ type: 'success', title: 'Saved', message: username + ' was updated.' });
+          loadUsers();
+        }).catch(function (err) {
+          DT.alert({ title: 'Action failed', description: err.message || 'Please try again.', danger: true });
+        });
+      }
 
-                if (res.status === 403) {
-                    alert("Unauthorized: Invalid Admin Secret.");
-                    return;
-                }
-
-                if (res.ok) {
-                    loadUsers();
-                } else {
-                    const data = await res.json();
-                    alert(data.error || "Action failed");
-                }
-            } catch(e) {
-                alert("Network error.");
-            }
-        }
-
-        async function loadWithdrawals() {
-            try {
-                const res = await fetch(`${API_URL}/admin/withdrawals`, {
-                    headers: { 'X-Admin-Secret': getAdminSecret() }
-                });
-
-                if (res.status === 403) {
-                    document.getElementById('withdrawals-list').innerHTML = '<tr><td colspan="7" style="color:red; font-weight:bold;">Unauthorized: Invalid Admin Secret.</td></tr>';
-                    return;
-                }
-
-                const withdrawals = await res.json();
-
-                const tbody = document.getElementById('withdrawals-list');
-                tbody.innerHTML = '';
-
-                if (withdrawals.length === 0) {
-                    tbody.innerHTML = '<tr><td colspan="7">No withdrawal requests found.</td></tr>';
-                    return;
-                }
-
-                withdrawals.forEach(w => {
-                    const tr = document.createElement('tr');
-                    const dateStr = new Date(w.timestamp).toLocaleString();
-                    const statusClass = w.status === 'paid' ? 'badge-paid' : 'badge-pending';
-                    const method = w.method || 'Legacy';
-                    const details = w.details || {};
-
-                    let detailsHtml = '';
-                    if (method === 'Airtime') {
-                        detailsHtml = `
-                            <div><strong>Network:</strong> ${details.network}</div>
-                            <div><strong>Mobile:</strong> ${details.mobile}</div>
-                        `;
-                    } else if (method === 'Voucher') {
-                        detailsHtml = `
-                            <div><strong>Type:</strong> ${details.type}</div>
-                            <div><strong>WhatsApp:</strong> ${details.whatsapp}</div>
-                            ${details.mobile ? `<div><strong>Mobile:</strong> ${details.mobile}</div>` : ''}
-                        `;
-                    } else if (method === 'Capitec') {
-                        detailsHtml = `
-                            <div><strong>Send to Mobile:</strong> ${details.mobile}</div>
-                        `;
-                    }
-
-                    tr.innerHTML = `
-                        <td><small>${dateStr}</small></td>
-                        <td><strong>${w.username}</strong></td>
-                        <td><strong>R${w.amount}</strong> <br><small>(${w.points} pts)</small></td>
-                        <td><span class="method-badge">${method}</span></td>
-                        <td>
-                            <div class="details-box">
-                                ${detailsHtml}
-                            </div>
-                        </td>
-                        <td><span class="badge ${statusClass}">${w.status}</span></td>
-                        <td>
-                            ${w.status === 'pending' ?
-                                `<button class="action-btn btn-paid" onclick="markPaid('${w.id}')">Mark Paid</button>`
-                                : ''}
-                        </td>
-                    `;
-                    tbody.appendChild(tr);
-                });
-            } catch(e) {
-                document.getElementById('withdrawals-list').innerHTML = '<tr><td colspan="7" style="color:red;">Error loading withdrawals.</td></tr>';
-            }
-        }
-
-        async function markPaid(id) {
-            if (!confirm("Are you sure you want to mark this request as Paid?")) return;
-
-            try {
-                const res = await fetch(`${API_URL}/admin/withdrawal-action`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'X-Admin-Secret': getAdminSecret()
-                    },
-                    body: JSON.stringify({ id, action: 'paid' })
-                });
-
-                if (res.status === 403) {
-                    alert("Unauthorized: Invalid Admin Secret.");
-                    return;
-                }
-
-                if (res.ok) {
-                    loadWithdrawals();
-                } else {
-                    const data = await res.json();
-                    alert(data.error || "Action failed");
-                }
-            } catch(e) {
-                alert("Network error.");
-            }
-        }
-
-        loadUsers();
-        loadWithdrawals();
-    </script>
+      function withdrawalAction(id, action) {
+        return DT.api('/admin/withdrawal-action', {
+          method: 'POST',
+          headers: headers(),
+          body: JSON.stringify({ id: id, action: action })
+        }).then(function () {
+          DT.toast({ type: 'success', title: 'Request updated', message: 'The withdrawal is now marked as paid.' });
+          loadWithdrawals();
+        }).catch(function (err) {
+          DT.alert({ title: 'Action failed', description: err.message || 'Please try again.', danger: true });
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

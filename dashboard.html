@@ -1,308 +1,245 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/png" href="logo.png">
-    <title>DTech - Dashboard</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg: #020617;
-            --surface: #0f172a;
-            --surface-hover: #1e293b;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --accent: #d4af37;
-            --primary: #3b82f6;
-            --border: rgba(255, 255, 255, 0.1);
-            --radius: 12px;
-        }
-
-        body {
-            background: var(--bg);
-            color: var(--text-main);
-            font-family: 'Inter', sans-serif;
-            margin: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 20px;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 500px;
-        }
-
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 15px;
-            margin-bottom: 20px;
-        }
-
-        .balance-card {
-            background: linear-gradient(135deg, var(--surface), #1e293b);
-            padding: 30px;
-            border-radius: var(--radius);
-            text-align: center;
-            margin-bottom: 25px;
-            border: 1px solid var(--border);
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
-        }
-
-        .balance-label {
-            color: var(--text-muted);
-            text-transform: uppercase;
-            font-size: 0.85rem;
-            letter-spacing: 1px;
-            margin-bottom: 10px;
-        }
-
-        @keyframes pulse-glow {
-            0% { text-shadow: 0 0 5px rgba(212, 175, 55, 0.2); transform: scale(1); }
-            50% { text-shadow: 0 0 20px rgba(212, 175, 55, 0.6); transform: scale(1.02); }
-            100% { text-shadow: 0 0 5px rgba(212, 175, 55, 0.2); transform: scale(1); }
-        }
-
-        .balance-amount {
-            font-size: 3.5rem;
-            font-weight: 800;
-            color: var(--accent);
-            animation: pulse-glow 2s infinite ease-in-out;
-            display: inline-block;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-        }
-
-        .btn-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 20px;
-            text-align: center;
-            text-decoration: none;
-            color: var(--text-main);
-            transition: all 0.2s;
-            cursor: pointer;
-        }
-
-        .btn-card:hover {
-            background: var(--surface-hover);
-            border-color: var(--accent);
-            transform: translateY(-3px);
-        }
-
-        .icon {
-            font-size: 2rem;
-            margin-bottom: 10px;
-            display: block;
-        }
-
-        .btn-card span.label {
-            font-weight: 600;
-            font-size: 1rem;
-        }
-
-        .logout {
-            color: #ef4444;
-            text-decoration: none;
-            font-size: 0.9rem;
-            cursor: pointer;
-        }
-
-        .admin-link {
-            text-align: center;
-            margin-top: 30px;
-        }
-        .admin-link a {
-            color: var(--text-muted);
-            text-decoration: underline;
-            font-size: 0.8rem;
-        }
-    </style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#070b14" />
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+  <title>Dashboard — D-TECH Rewards</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/app.css" />
 </head>
 <body>
 
-    <div class="container">
-        <div class="header">
-            <div>
-                Hello, <strong style="color: var(--primary);" id="username-display">User</strong>
-            </div>
-            <a class="logout" onclick="logout()">Logout</a>
-        </div>
-
-        <div id="failed-ad-note" style="display: none; background: #2a1010; border: 1px solid #ef4444; color: #fca5a5; padding: 15px 40px 15px 15px; border-radius: 8px; font-size: 0.9rem; text-align: left; position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); width: 90%; max-width: 400px; z-index: 3000; box-shadow: 0 4px 15px rgba(0,0,0,0.5);">
-            <button onclick="document.getElementById('failed-ad-note').style.display='none'" style="position: absolute; right: 10px; top: 10px; background: none; border: none; color: #fca5a5; font-size: 1.2rem; cursor: pointer; font-weight: bold;">&times;</button>
-            <strong>Action Required:</strong> You need to wait for the ad to fully load and scroll/click. Please spend a few seconds on the ad before returning.
-        </div>
-
-        <div id="network-warning" style="display: none; background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.3); color: #fca5a5; padding: 10px 15px; border-radius: 8px; margin-bottom: 20px; font-size: 0.85rem; text-align: center;">
-            Network warning here
-        </div>
-
-        <div class="balance-card">
-            <div class="balance-label">Total Points</div>
-            <div class="balance-amount" id="points-display">0</div>
-        </div>
-
-        <div class="grid">
-            <a href="berserker.html" class="btn-card" style="grid-column: span 2; background: rgba(212, 175, 55, 0.1); border-color: rgba(212, 175, 55, 0.3);">
-                <span class="icon">🎁</span>
-                <span class="label" style="color: var(--accent);">D-TECH Rewards</span>
-            </a>
-            <a href="profile.html" class="btn-card">
-                <span class="icon">👤</span>
-                <span class="label">Profile</span>
-            </a>
-            <a href="withdraw.html" class="btn-card">
-                <span class="icon">💸</span>
-                <span class="label">Withdraw</span>
-            </a>
-        </div>
+  <main class="content" id="page-content">
+    <div class="page-head">
+      <div>
+        <div class="page-head__eyebrow"><span data-icon="sparkles"></span> Rewards overview</div>
+        <h1>Hi, <span class="text-brand" id="greeting-name">there</span></h1>
+        <p>Here's what's happening with your rewards today.</p>
+      </div>
+      <div class="page-head__actions">
+        <a class="btn btn--primary" href="berserker.html"><span data-icon="play"></span> Watch ads</a>
+        <a class="btn btn--secondary" href="withdraw.html"><span data-icon="wallet"></span> Cash out</a>
+      </div>
     </div>
 
-    <script>
-        const API_URL = "https://crimson-art-f482.lefa4082.workers.dev";
-        const user = JSON.parse(localStorage.getItem('dtech_user'));
+    <div class="stack stack--sm" id="alerts" style="margin-bottom:16px"></div>
 
-        if (!user || !user.username) {
-            window.location.href = 'index.html';
+    <section class="balance-hero" aria-label="Balance summary">
+      <div class="balance-hero__grid">
+        <div>
+          <div class="balance-hero__label"><span data-icon="zap"></span> Available balance</div>
+          <div class="balance-hero__amount"><span id="hero-points" class="num">0</span><small>points</small></div>
+          <div class="balance-hero__rand">Worth about <strong id="hero-rand">R0.00</strong> at 100 points = R1</div>
+          <div class="balance-hero__actions">
+            <a class="btn btn--primary" href="berserker.html"><span data-icon="play"></span> Earn more points</a>
+            <a class="btn btn--secondary" href="withdraw.html"><span data-icon="arrow-up-right"></span> Withdraw</a>
+          </div>
+          <div class="pending-chip" id="pending-chip" hidden><span data-icon="clock"></span> <span id="pending-text">0 points waiting to sync</span></div>
+        </div>
+        <div class="balance-hero__progress">
+          <div class="balance-hero__progress-head"><span>Progress to cash out</span><strong id="progress-pct">0%</strong></div>
+          <div class="progress"><div class="progress__bar" id="progress-bar" style="width:0%"></div></div>
+          <div class="balance-hero__next"><span data-icon="info"></span> <span id="next-step">Earn 1,000 points to make your first withdrawal</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="stat-grid">
+      <div class="stat">
+        <div class="stat__label"><span data-icon="zap"></span> Points</div>
+        <div class="stat__value num" id="stat-points">0</div>
+      </div>
+      <div class="stat">
+        <div class="stat__label"><span data-icon="banknote"></span> Rand value</div>
+        <div class="stat__value num" id="stat-rand">R0.00</div>
+      </div>
+      <div class="stat">
+        <div class="stat__label"><span data-icon="wallet"></span> Min. cash out</div>
+        <div class="stat__value num">1,000 <small>pts</small></div>
+      </div>
+      <div class="stat">
+        <div class="stat__label"><span data-icon="clock"></span> Pending sync</div>
+        <div class="stat__value num" id="stat-pending">0 <small>pts</small></div>
+      </div>
+    </div>
+
+    <div class="dash-grid">
+      <div class="dash-col">
+        <section class="earn-card">
+          <div class="earn-card__icon"><span data-icon="gift"></span></div>
+          <h3>Start earning in seconds</h3>
+          <p>Open the Earn page in the D-TECH app, watch ads naturally and your points will appear here.</p>
+          <div class="earn-steps">
+            <div class="earn-step"><div class="earn-step__num">1</div><div class="earn-step__title">Open Earn</div><div class="earn-step__text">Tap “Watch ads” above.</div></div>
+            <div class="earn-step"><div class="earn-step__num">2</div><div class="earn-step__title">Watch an ad</div><div class="earn-step__text">Let it load, spend a few seconds, then return.</div></div>
+            <div class="earn-step"><div class="earn-step__num">3</div><div class="earn-step__title">Get points</div><div class="earn-step__text">Your points sync when you come back.</div></div>
+          </div>
+          <a class="btn btn--primary" href="berserker.html"><span data-icon="arrow-right"></span> Go to Earn</a>
+        </section>
+
+        <section class="card card--pad">
+          <div class="section-head">
+            <div><div class="card__title"><span data-icon="history"></span> Recent activity</div><p>Your latest withdrawal requests</p></div>
+            <a class="card__link" href="withdraw.html">View all <span data-icon="chevron-right"></span></a>
+          </div>
+          <div class="activity" id="activity-list">
+            <div class="skeleton" style="height:54px"></div>
+            <div class="skeleton" style="height:54px"></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="dash-col">
+        <section class="card card--pad">
+          <div class="section-head"><div class="card__title"><span data-icon="wallet"></span> Ways to cash out</div></div>
+          <div class="payout-list">
+            <div class="payout-row"><div class="payout-row__icon"><span data-icon="smartphone"></span></div><div class="payout-row__meta"><div class="payout-row__title">Airtime</div><div class="payout-row__sub">All SA networks</div></div><div class="payout-row__min">1,000 pts</div></div>
+            <div class="payout-row"><div class="payout-row__icon"><span data-icon="ticket"></span></div><div class="payout-row__meta"><div class="payout-row__title">Vouchers</div><div class="payout-row__sub">1Voucher & Blu Voucher</div></div><div class="payout-row__min">2,000 pts</div></div>
+            <div class="payout-row"><div class="payout-row__icon"><span data-icon="banknote"></span></div><div class="payout-row__meta"><div class="payout-row__title">Capitec transfer</div><div class="payout-row__sub">Sent to your cellphone</div></div><div class="payout-row__min">10,000 pts</div></div>
+          </div>
+        </section>
+
+        <section class="card card--pad">
+          <div class="section-head"><div class="card__title"><span data-icon="sparkles"></span> Get more points</div></div>
+          <div class="tips-list">
+            <div class="tip"><span data-icon="check"></span><span>Let each ad fully load before returning.</span></div>
+            <div class="tip"><span data-icon="check"></span><span>Spend a few seconds interacting naturally with the ad.</span></div>
+            <div class="tip"><span data-icon="check"></span><span>Avoid rapidly opening and closing ads — short visits don't count.</span></div>
+            <div class="tip"><span data-icon="check"></span><span>A better connection can mean more points per ad.</span></div>
+          </div>
+          <hr class="divider" style="margin:16px 0" />
+          <a class="card__link" href="help.html">More tips in the help centre <span data-icon="arrow-right"></span></a>
+        </section>
+      </div>
+    </div>
+
+    <div class="link-list" style="margin-top:24px">
+      <a href="help.html">Help centre</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a>
+    </div>
+  </main>
+
+  <script src="assets/js/core.js"></script>
+  <script>
+    (function () {
+      var user;
+      var MIN_CASHOUT = 1000;
+
+      DT.ready.then(function () {
+        user = DT.requireAuth();
+        if (!user) return;
+        DT.paintIcons();
+        DT.mountShell('dashboard', { title: 'Dashboard', subtitle: 'Your rewards at a glance' });
+        DT.setUserName(user.username);
+        document.getElementById('greeting-name').textContent = user.username;
+        start();
+      });
+
+      function start() {
+        render(DT.pending.local());
+        processPoints();
+        refreshBalance();
+        loadActivity();
+      }
+
+      function randStr() { return Math.random().toString(36).slice(2, 8); }
+
+      function render(points) {
+        var pts = Number(points) || 0;
+        var rands = 'R' + (pts / 100).toFixed(2);
+        DT.setBalance(pts);
+        document.getElementById('hero-points').textContent = DT.format(pts);
+        document.getElementById('hero-rand').textContent = rands;
+        document.getElementById('stat-points').textContent = DT.format(pts);
+        document.getElementById('stat-rand').textContent = rands;
+
+        var local = DT.pending.local();
+        document.getElementById('stat-pending').innerHTML = DT.format(local) + ' <small>pts</small>';
+        var chip = document.getElementById('pending-chip');
+        chip.hidden = local <= 0;
+        document.getElementById('pending-text').textContent = DT.format(local) + ' points waiting to sync';
+
+        var pct = Math.min(100, Math.round((pts / MIN_CASHOUT) * 100));
+        document.getElementById('progress-bar').style.width = pct + '%';
+        document.getElementById('progress-pct').textContent = pct + '%';
+        document.getElementById('next-step').textContent = pts >= MIN_CASHOUT
+          ? 'You can cash out now — choose a reward on the Withdraw page'
+          : 'Earn ' + DT.format(MIN_CASHOUT - pts) + ' points to make your first withdrawal';
+      }
+
+      function handleApiError(err, retry) {
+        if (err.status === 403) {
+          DT.alert({ title: 'Account unavailable', description: err.message || 'Your account is not active.', danger: true }).then(DT.logout);
+        } else {
+          DT.notice({ host: '#alerts', type: 'warning', html: '<strong>Couldn\'t refresh your data.</strong> ' + DT.escapeHtml(err.message || 'Check your connection and try again.') + (retry ? ' <a href="#" data-retry>Try again</a>' : '') });
+          var link = document.querySelector('[data-retry]');
+          if (link) link.addEventListener('click', function (e) { e.preventDefault(); retry(); });
         }
+      }
 
-        document.getElementById('username-display').innerText = user.username;
+      function processPoints() {
+        DT.pending.process(function (earned, network) {
+          DT.toast({ type: 'success', title: '+' + DT.format(earned) + ' points', message: 'Added from your recent ad watches.' });
+          if (network === 'okay' || network === 'bad') {
+            DT.notice({
+              host: '#alerts', type: 'warning',
+              html: '<strong>' + (network === 'bad' ? 'Poor' : 'Slow') + ' connection detected.</strong> You received ' + (network === 'bad' ? '50% fewer' : '30% fewer') + ' points for these ads. Try a stronger connection next time.'
+            });
+          }
+        }).then(function (result) {
+          if (result.failed) {
+            DT.notice({
+              host: '#alerts', type: 'warning',
+              html: '<strong>An ad didn\'t count.</strong> Let ads fully load and spend a few seconds on them before returning to D-TECH.'
+            });
+          }
+          if (result.earned > 0) render(DT.pending.local());
+          return DT.pending.sync(user);
+        }).then(function (synced) {
+          if (synced > 0) {
+            DT.toast({ type: 'success', title: 'Points synced', message: DT.format(synced) + ' points added to your balance.' });
+          }
+          refreshBalance();
+        }).catch(function () {
+          DT.notice({ host: '#alerts', type: 'info', html: '<strong>Points saved on this device.</strong> They will sync the next time you open the D-TECH app.' });
+        });
+      }
 
-        function getPendingAdWatches() {
-            const match = document.cookie.match(/(?:^|; )pending_navigation_points=([^;]*)/);
-            return match ? parseInt(match[1]) || 0 : 0;
-        }
+      function refreshBalance() {
+        DT.fetchBalance().then(function (points) {
+          render(points);
+        }).catch(function (err) { handleApiError(err, refreshBalance); });
+      }
 
-        function getFailedAdCookie() {
-            const match = document.cookie.match(/(?:^|; )ad_watch_failed=([^;]*)/);
-            return match ? parseInt(match[1]) || 0 : 0;
-        }
-
-        async function measureNetworkSpeed() {
-            const startTime = performance.now();
-            try {
-                const response = await fetch(`index.html?cb=${Math.random()}`);
-                await response.text();
-                const duration = performance.now() - startTime;
-
-                if (duration < 800) return 'good';
-                if (duration < 2500) return 'okay';
-                return 'bad';
-            } catch (e) {
-                return 'bad';
-            }
-        }
-
-        async function syncPointsLocallyAndServer() {
-            const failedAd = getFailedAdCookie();
-            if (failedAd > 0) {
-                document.cookie = `ad_watch_failed=0; path=/; max-age=31536000`;
-                const note = document.getElementById('failed-ad-note');
-                if(note) note.style.display = 'block';
-            }
-
-            // 1. Check for ad watches from Android external navigation
-            const pendingAdWatches = getPendingAdWatches();
-            let accumulatedLocalPoints = parseInt(localStorage.getItem('dtech_pending_points')) || 0;
-
-            if (pendingAdWatches > 0) {
-                // Determine connection speed modifier
-                const networkStatus = await measureNetworkSpeed();
-                let multiplier = 1.0;
-                let connectionType = "good";
-
-                if (networkStatus === 'okay') {
-                    multiplier = 0.7;
-                    connectionType = "okay";
-                } else if (networkStatus === 'bad') {
-                    multiplier = 0.5;
-                    connectionType = "bad";
-                }
-
-                // Show warning if connection is not good
-                const networkWarningEl = document.getElementById('network-warning');
-                if (networkWarningEl) {
-                    if (connectionType === 'okay') {
-                        networkWarningEl.style.display = 'block';
-                        networkWarningEl.innerText = "Network connection is Okay. You are receiving 30% fewer points. Get a better location to get more points!";
-                    } else if (connectionType === 'bad') {
-                        networkWarningEl.style.display = 'block';
-                        networkWarningEl.innerText = "Network connection is Bad. You are receiving 50% fewer points. Get a better location to get more points!";
-                    } else {
-                        networkWarningEl.style.display = 'none';
-                    }
-                }
-
-                // Generate random points for each ad watched
-                for (let i = 0; i < pendingAdWatches; i++) {
-                    let pts = Math.floor(Math.random() * 25) + 1; // Base points 1-25
-                    pts = Math.max(1, Math.round(pts * multiplier)); // Apply multiplier
-                    accumulatedLocalPoints += pts;
-                }
-
-                // Save to local storage
-                localStorage.setItem('dtech_pending_points', accumulatedLocalPoints);
-
-                // Reset cookie so we don't process them again
-                document.cookie = `pending_navigation_points=0; path=/; max-age=31536000`;
-            }
-
-            // 2. Sync accumulated points to server
-            if (accumulatedLocalPoints > 0) {
-                try {
-                    const res = await fetch(`${API_URL}/sync-points`, {
-                        method: 'POST',
-                        headers: {'Content-Type': 'application/json'},
-                        body: JSON.stringify({
-                            username: user.username,
-                            token: user.token,
-                            points: accumulatedLocalPoints
-                        })
-                    });
-
-                    if (res.ok) {
-                        localStorage.setItem('dtech_pending_points', 0);
-                        accumulatedLocalPoints = 0;
-                    }
-                } catch(e) {
-                    console.error("Failed to sync points to server", e);
-                }
-            }
-
-            // 3. Fetch current accurate balance
-            try {
-                const res = await fetch(`${API_URL}/user?username=${encodeURIComponent(user.username)}`);
-                const data = await res.json();
-
-                if (res.ok) {
-                    // Display balance + any points that failed to sync
-                    document.getElementById('points-display').innerText = data.points + accumulatedLocalPoints;
-                } else if (res.status === 403) {
-                    alert('Your account is banned.');
-                    logout();
-                }
-            } catch(e) {
-                console.error("Failed to fetch points", e);
-            }
-        }
-
-        function logout() {
-            localStorage.removeItem('dtech_user');
-            window.location.href = 'index.html';
-        }
-
-        syncPointsLocallyAndServer();
-    </script>
+      function loadActivity() {
+        DT.api('/withdrawals?username=' + encodeURIComponent(user.username)).then(function (list) {
+          var host = document.getElementById('activity-list');
+          if (!list || !list.length) {
+            host.innerHTML = '<div class="empty"><div class="empty__icon"><span data-icon="history"></span></div><div class="empty__title">No activity yet</div><div class="empty__text">Your withdrawal requests will show up here.</div></div>';
+            DT.paintIcons(host);
+            return;
+          }
+          var recent = list.slice().sort(function (a, b) { return b.timestamp - a.timestamp; }).slice(0, 4);
+          host.innerHTML = recent.map(function (w) {
+            var paid = w.status === 'paid';
+            var date = new Date(w.timestamp).toLocaleDateString('en-ZA', { day: 'numeric', month: 'short', year: 'numeric' });
+            return '<div class="activity__item">' +
+              '<div class="activity__icon ' + (paid ? 'activity__icon--paid' : 'activity__icon--pending') + '"><span data-icon="' + (paid ? 'check-circle' : 'clock') + '"></span></div>' +
+              '<div class="activity__meta"><div class="activity__title">' + DT.escapeHtml(w.method || 'Withdrawal') + '</div>' +
+              '<div class="activity__sub">' + date + ' · ' + DT.escapeHtml(paid ? 'Paid' : 'Pending review') + '</div></div>' +
+              '<div class="activity__amount ' + (paid ? 'activity__amount--paid' : '') + '">R' + DT.escapeHtml(w.amount) + '</div>' +
+            '</div>';
+          }).join('');
+          DT.paintIcons(host);
+        }).catch(function () {
+          document.getElementById('activity-list').innerHTML = '<div class="empty"><div class="empty__text">Activity could not be loaded. Pull to refresh by revisiting this page.</div></div>';
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

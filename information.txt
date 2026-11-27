@@ -42,7 +42,7 @@ A serverless edge function (`worker.js`) hosted on Cloudflare Workers. It acts a
 
 #### `index.html` (Authentication Gateway)
 - **Purpose:** The landing page handling User Registration and Login.
-- **How it works:** Contains HTML forms for username and password. On submit, JavaScript intercepts the action, sends a `POST` request to the backend `/login` or `/register` endpoints. If login is successful, it receives a secure `token` from the server, saves it to the browser's `localStorage` (key: `dtech_user`), and redirects to `dashboard.html`.
+- **How it works:** Contains HTML forms for username and password (plus optional email/WhatsApp on registration). On submit, JavaScript intercepts the action, sends a `POST` request to the backend `/login` or `/register` endpoints. If login is successful, it receives a secure `token` from the server, saves it to the browser's `localStorage` (key: `dtech_user`), and redirects to `dashboard.html`. Shared UI behaviour lives in `assets/js/core.js`.
 
 #### `dashboard.html` (Main Hub & Sync Engine)
 - **Purpose:** The central navigation hub for the user and the critical engine for syncing earned points.
@@ -54,8 +54,8 @@ A serverless edge function (`worker.js`) hosted on Cloudflare Workers. It acts a
   5. Upon success, it clears the cookie and local storage, ensuring points aren't duplicated.
 
 #### `berserker.html` (The Earning Arena)
-- **Purpose:** The specific page where users interact with ads to earn points.
-- **How it works:** Features a prominent "Watch Ad" button. When clicked, it opens a third-party ad URL (e.g., `https://otieu.com/...`) in a new tab/popup. The underlying logic relies on the Android App (or browser tracking) to monitor this exit and return, which triggers the point allocation process.
+- **Purpose:** The specific page where users interact with ads to earn points. The filename must stay the same — the Android app checks for it when tracking external ad sessions.
+- **How it works:** Ads are presented automatically by the embedded ad network script. The Android app (or browser tracking) monitors external navigation/popups opened from this page; returning after a long enough view sets a pending-points cookie. The page polls that cookie and converts ad watches into local points, showing a reward pop and toast. Points are synced to the server from the dashboard.
 
 #### `profile.html` (User Status)
 - **Purpose:** Displays the user's current point balance and their historical withdrawal requests.
